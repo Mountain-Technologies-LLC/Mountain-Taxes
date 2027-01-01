@@ -56,15 +56,13 @@ export class Navbar {
             const hasIncomeTax = this.hasIncomeTax(state);
             
             return `
-                <li>
-                    <a class="dropdown-item router-link" 
-                       href="#/state/${stateSlug}" 
-                       data-state-name="${state.name}"
-                       title="View ${state.name} tax information">
-                        ${state.name}
-                        ${!hasIncomeTax ? '<small class="text-muted ms-1">(No Income Tax)</small>' : ''}
-                    </a>
-                </li>
+                <a class="menu-item router-link" 
+                   href="#/state/${stateSlug}" 
+                   data-state-name="${state.name}"
+                   title="View ${state.name} tax information">
+                    ${state.name}
+                    ${!hasIncomeTax ? '<small class="fg-2 ms-1">(No Income Tax)</small>' : ''}
+                </a>
             `;
         }).join('');
 
@@ -135,6 +133,13 @@ export class Navbar {
         document.addEventListener('click', (event) => {
             const target = event.target as HTMLElement;
             
+            // Primary half of the theme split button: cycle to the next theme
+            if (target.closest('#themeCycleBtn')) {
+                event.preventDefault();
+                this.cycleTheme();
+                return;
+            }
+
             // Check if clicked element is a theme option
             if (target.classList.contains('theme-option')) {
                 event.preventDefault();
@@ -148,7 +153,7 @@ export class Navbar {
             }
             
             // Check if clicked element is a state dropdown item
-            if (target.classList.contains('dropdown-item') && target.hasAttribute('data-state-name')) {
+            if (target.classList.contains('menu-item') && target.hasAttribute('data-state-name')) {
                 event.preventDefault();
                 
                 const stateName = target.getAttribute('data-state-name');
@@ -201,37 +206,44 @@ export class Navbar {
     }
 
     /**
-     * Close all dropdown menus
+     * Switch to the next theme in the menu order (light, dark, auto)
+     */
+    private cycleTheme(): void {
+        const modes = this.themeService.getAvailableThemes().map(theme => theme.mode);
+        const next = modes[(modes.indexOf(this.themeService.getCurrentTheme()) + 1) % modes.length];
+        this.themeService.setTheme(next);
+    }
+
+    /**
+     * Close all menus and the mobile navbar drawer using the Bootstrap 6 JavaScript API
      */
     private closeDropdown(): void {
-        // Close states dropdown
-        const statesDropdown = document.querySelector('.states-dropdown-menu');
-        const statesDropdownToggle = document.getElementById('statesDropdown');
-        
-        if (statesDropdown && statesDropdown.classList.contains('show')) {
-            statesDropdown.classList.remove('show');
-        }
-        
-        if (statesDropdownToggle) {
-            statesDropdownToggle.setAttribute('aria-expanded', 'false');
-        }
+        const bootstrap = window.bootstrap;
 
-        // Close theme dropdown
-        const themeDropdown = document.querySelector('#themeDropdown + .dropdown-menu');
-        const themeDropdownToggle = document.getElementById('themeDropdown');
-        
-        if (themeDropdown && themeDropdown.classList.contains('show')) {
-            themeDropdown.classList.remove('show');
-        }
-        
-        if (themeDropdownToggle) {
-            themeDropdownToggle.setAttribute('aria-expanded', 'false');
-        }
+        ['statesDropdown', 'themeDropdown'].forEach(id => {
+            const toggle = document.getElementById(id);
+            if (!toggle) {
+                return;
+            }
+            const instance = bootstrap?.Menu?.getInstance(toggle);
+            if (instance) {
+                instance.hide();
+            } else {
+                // Fallback when Bootstrap JavaScript is unavailable
+                toggle.nextElementSibling?.classList.remove('show');
+            }
+            toggle.setAttribute('aria-expanded', 'false');
+        });
 
-        // Also close the navbar collapse on mobile
-        const navbarCollapse = document.getElementById('navbarNav');
-        if (navbarCollapse && navbarCollapse.classList.contains('show')) {
-            navbarCollapse.classList.remove('show');
+        // Also close the navbar drawer on mobile
+        const navbarDrawer = document.getElementById('navbarNav');
+        if (navbarDrawer && navbarDrawer.hasAttribute('open')) {
+            const drawer = bootstrap?.Drawer?.getInstance(navbarDrawer);
+            if (drawer) {
+                drawer.hide();
+            } else {
+                navbarDrawer.removeAttribute('open');
+            }
         }
     }
 

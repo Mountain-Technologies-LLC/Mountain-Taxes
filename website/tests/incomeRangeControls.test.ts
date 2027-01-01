@@ -75,6 +75,11 @@ describe('IncomeRangeControls Component', () => {
             expect(document.getElementById('step-10m')).toBeTruthy();
             expect(document.getElementById('step-100m')).toBeTruthy();
             
+            // Step by buttons form one flush v6 button group of btn-check toggles
+            const group = document.getElementById('step-1k')!.closest('.btn-group');
+            expect(group).toBeTruthy();
+            expect(group!.querySelectorAll(':scope > label.btn-check.btn-outline').length).toBe(6);
+
             // Verify step count control is rendered
             expect(document.getElementById('step-count')).toBeTruthy();
             

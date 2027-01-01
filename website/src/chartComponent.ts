@@ -492,20 +492,18 @@ export class TaxChart {
     }
 
     /**
-     * Register callback for legend updates
+     * Register a callback for legend/selection updates (several listeners allowed: legend, state selector)
      */
     public onLegendUpdate(callback: () => void): void {
-        this.legendUpdateCallback = callback;
+        this.legendUpdateCallbacks.push(callback);
     }
 
-    private legendUpdateCallback?: () => void;
+    private legendUpdateCallbacks: Array<() => void> = [];
 
     /**
      * Trigger legend update callback
      */
     private triggerLegendUpdate(): void {
-        if (this.legendUpdateCallback) {
-            this.legendUpdateCallback();
-        }
+        this.legendUpdateCallbacks.forEach(callback => callback());
     }
 }

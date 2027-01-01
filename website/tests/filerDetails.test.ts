@@ -249,8 +249,8 @@ describe('FilerDetails Component', () => {
             expect(buttonGroup).toBeTruthy();
             expect(buttonGroup?.getAttribute('aria-label')).toBe('Filing Type Selection');
 
-            const singleLabel = container.querySelector('label[for="filing-single"]');
-            const marriedLabel = container.querySelector('label[for="filing-married"]');
+            const singleLabel = container.querySelector('#filing-single')?.closest('label');
+            const marriedLabel = container.querySelector('#filing-married')?.closest('label');
 
             expect(singleLabel).toBeTruthy();
             expect(marriedLabel).toBeTruthy();

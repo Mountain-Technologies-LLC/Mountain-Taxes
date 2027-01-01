@@ -126,7 +126,7 @@
     }
     </script>
     
-    <!-- Bootswatch Flatly Theme (Local) -->
+    <!-- Bootswatch 6 Brite Theme (Local, bootswatch@6.0.0-alpha.2) -->
     <link href="/assets/css/bootstrap.min.css" rel="stylesheet">
     
     <!-- Font Awesome for icons -->
@@ -207,7 +207,7 @@
             margin-bottom: 15px;
         }
         
-        .bulk-controls .btn {
+        .bulk-controls :is(.btn-solid, .btn-outline) {
             margin-right: 8px;
             margin-bottom: 4px;
         }
@@ -217,9 +217,25 @@
             margin: 10px 0;
         }
         
-        .income-controls .btn {
-            margin: 2px;
-            flex: 1 1 auto;
+        /* Button groups (Step by, Filing Type) are flush: no margins or gaps between buttons. */
+        .income-controls .btn-group {
+            gap: 0;
+        }
+
+        /*
+         * Selected (pressed) state for Bootswatch Brite outline buttons.
+         * Brite elevates .btn-outline on :hover only (offset shadow + translate) and has no
+         * rule for a checked .btn-check or an .active button, so the look vanished once the
+         * pointer left. Reuse the hover elevation for the v6 selected selectors.
+         */
+        .btn-outline.btn-check:has(input:checked),
+        .btn-outline.active,
+        .btn-outline[aria-pressed="true"],
+        .btn-outline.show {
+            color: var(--bs-btn-active-color);
+            background-color: var(--bs-btn-active-bg);
+            box-shadow: 3px 3px 0 0 var(--bs-border-color);
+            transform: translate(-3px, -3px);
         }
         
         /* Responsive typography */
@@ -228,13 +244,10 @@
                 font-size: 1.75rem;
             }
             
-            .lead {
-                font-size: 1rem;
-            }
             
 
             
-            .bulk-controls .btn {
+            .bulk-controls :is(.btn-solid, .btn-outline) {
                 font-size: 0.875rem;
                 padding: 0.375rem 0.75rem;
             }
@@ -245,18 +258,15 @@
                 font-size: 1.5rem;
             }
             
-            .lead {
-                font-size: 0.95rem;
-            }
             
 
             
-            .bulk-controls .btn {
+            .bulk-controls :is(.btn-solid, .btn-outline) {
                 font-size: 0.75rem;
                 padding: 0.25rem 0.5rem;
             }
             
-            .income-controls .btn {
+            .income-controls :is(.btn-check, .btn-outline) {
                 font-size: 0.75rem;
                 padding: 0.25rem 0.5rem;
             }
@@ -266,19 +276,9 @@
             }
         }
         
-        /* Accessibility improvements */
-        .btn:focus {
-            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
-        }
-        
         /* Loading state improvements */
         .spinner-border {
-            color: var(--bs-primary);
-        }
-        
-        /* Ensure proper contrast for accessibility */
-        .text-muted {
-            color: #6c757d !important;
+            color: var(--bs-primary-base);
         }
         
         /* Smooth transitions for better UX */
@@ -303,7 +303,7 @@
             gap: 0;
         }
         
-        .states-dropdown-content .dropdown-item {
+        .states-dropdown-content .menu-item {
             padding: 0.5rem 1rem;
             font-size: 0.875rem;
             white-space: nowrap;
@@ -311,29 +311,19 @@
             text-overflow: ellipsis;
         }
         
-        .states-dropdown-content .dropdown-item:hover {
-            background-color: var(--bs-primary);
-            color: white;
+        .states-dropdown-content .menu-item:hover {
+            background-color: var(--bs-primary-bg);
+            color: var(--bs-primary-contrast);
         }
         
         /* Responsive adjustments for states dropdown */
         @media (max-width: 768px) {
             .states-dropdown-menu {
-                position: static !important;
-                transform: none !important;
-                width: 100%;
                 max-height: 300px;
-                margin-top: 0.5rem;
-                border-radius: 0.375rem;
-                box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
             }
             
             .states-dropdown-content {
                 grid-template-columns: 1fr;
-            }
-            
-            .navbar-collapse {
-                margin-top: 0.5rem;
             }
         }
         
@@ -343,7 +333,7 @@
                 min-width: 100%;
             }
             
-            .states-dropdown-content .dropdown-item {
+            .states-dropdown-content .menu-item {
                 padding: 0.75rem 1rem;
                 font-size: 0.9rem;
             }
@@ -357,17 +347,6 @@
         
         .navbar-toggler:focus {
             box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25);
-        }
-        
-        /* Theme dropdown styles */
-        .theme-option.active {
-            background-color: var(--bs-primary);
-            color: white;
-        }
-        
-        .theme-option.active:hover {
-            background-color: var(--bs-primary);
-            color: white;
         }
         
         /* Dark mode card title improvements */
@@ -407,183 +386,87 @@
         
 
         
-        /* HTML Legend Styles */
-        .html-legend-container {
-            margin-top: 15px;
-            padding: 10px;
-            background-color: #f8f9fa;
-            border-radius: 0.375rem;
-            border: 1px solid #dee2e6;
+        /* Chart legend: state chips (Bootstrap 6 combobox) carry their dataset color */
+        #chart-legend-container .chip {
+            border: 2px solid var(--state-color, transparent);
         }
-        
-        .legend-title h6 {
-            color: #495057;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-        
-        .legend-items {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            align-items: flex-start;
-            justify-content: flex-start;
-        }
-        
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 8px;
-            font-size: 0.875rem;
-            transition: all 0.2s ease-in-out;
-            user-select: none;
-            border-radius: 0.25rem;
-        }
-        
-        .legend-item:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        
-        .legend-item:focus {
-            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
-        }
-        
-        .legend-item-hidden {
-            opacity: 0.6;
-        }
-        
-        .legend-item-hidden:hover {
-            opacity: 0.8;
-        }
-        
-        .legend-color-box {
-            width: 16px;
-            height: 16px;
+
+        #chart-legend-container .chip::before {
+            content: "";
+            display: inline-block;
+            width: 0.75rem;
+            height: 0.75rem;
+            margin-inline-end: 0.375rem;
             border-radius: 2px;
-            border: 1px solid rgba(0,0,0,0.1);
+            background-color: var(--state-color, transparent);
             flex-shrink: 0;
-        }
-        
-        .legend-label {
-            font-size: 0.875rem;
-            font-weight: 500;
-            white-space: nowrap;
-        }
-        
-        .no-states-message {
-            text-align: center;
-            padding: 20px;
-            font-style: italic;
-        }
-        
-        /* Responsive legend adjustments */
-        @media (max-width: 768px) {
-            .legend-items {
-                gap: 6px;
-            }
-            
-            .legend-item {
-                padding: 3px 6px;
-                font-size: 0.75rem;
-            }
-            
-            .legend-label {
-                font-size: 0.75rem;
-            }
-            
-            .legend-color-box {
-                width: 14px;
-                height: 14px;
-            }
-        }
-        
-        @media (max-width: 576px) {
-            .html-legend-container {
-                margin-top: 10px;
-                padding: 8px;
-            }
-            
-            .legend-items {
-                gap: 4px;
-            }
-            
-            .legend-item {
-                padding: 2px 4px;
-                font-size: 0.7rem;
-            }
-            
-            .legend-label {
-                font-size: 0.7rem;
-            }
-            
-            .legend-color-box {
-                width: 12px;
-                height: 12px;
-            }
         }
     </style>
 </head>
 <body itemscope itemtype="https://schema.org/WebApplication">
     <!-- Skip to main content link for accessibility -->
-    <a href="#main-content" class="visually-hidden-focusable btn btn-primary position-absolute" style="top: 10px; left: 10px; z-index: 9999;">
+    <a href="#main-content" class="visually-hidden-focusable btn-solid theme-primary position-absolute" style="top: 10px; left: 10px; z-index: 9999;">
         Skip to main content
     </a>
     
     <div id="app">
         <header>
-            <nav class="navbar navbar-expand-lg bg-primary" role="navigation" aria-label="Main navigation">
+            <nav class="navbar lg:navbar-expand bg-primary" role="navigation" aria-label="Main navigation">
                 <div class="container">
                     <a class="navbar-brand router-link" href="#/" itemprop="name">
                         <span itemprop="name">Mountain Taxes</span>
                     </a>
                     
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation menu">
-                        <span class="navbar-toggler-icon"></span>
+                    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-label="Toggle navigation menu">
+                        <span class="navbar-toggler-icon" aria-hidden="true"></span>
                     </button>
                     
-                    <div class="collapse navbar-collapse" id="navbarNav">
-                        <ul class="navbar-nav ms-auto">
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" id="themeDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Change color theme">
-                                    <i id="theme-icon" class="fas fa-circle-half-stroke me-1" aria-hidden="true"></i>
-                                    <span id="theme-label">Auto</span>
-                                </a>
-                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="themeDropdown">
-                                    <li><h6 class="dropdown-item fw-bold">Theme</h6></li>
-                                    <li><hr class="dropdown-divider"></li>
-                                    <li>
-                                        <a class="dropdown-item theme-option" href="#" data-theme="light" aria-label="Switch to light theme">
-                                            <i class="fas fa-sun me-2" aria-hidden="true"></i>
-                                            Light
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item theme-option" href="#" data-theme="dark" aria-label="Switch to dark theme">
-                                            <i class="fas fa-moon me-2" aria-hidden="true"></i>
-                                            Dark
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item theme-option" href="#" data-theme="auto" aria-label="Use system theme preference">
-                                            <i class="fas fa-circle-half-stroke me-2" aria-hidden="true"></i>
-                                            Auto
-                                        </a>
-                                    </li>
-                                </ul>
+                    <dialog class="drawer drawer-end" id="navbarNav" aria-labelledby="navbarNavLabel">
+                        <div class="drawer-header">
+                            <h5 class="drawer-title" id="navbarNavLabel">Menu</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+                        </div>
+                        <div class="drawer-body">
+                        <ul class="navbar-nav lg:ms-auto">
+                            <li class="nav-item">
+                                <div class="btn-group" role="group" aria-label="Color theme">
+                                    <button type="button" class="btn-outline theme-inverse btn-sm" id="themeCycleBtn" aria-label="Switch to the next color theme">
+                                        <i id="theme-icon" class="fas fa-circle-half-stroke" aria-hidden="true"></i>
+                                        <span id="theme-label">Auto</span>
+                                    </button>
+                                    <button type="button" class="btn-outline theme-inverse btn-sm menu-toggle-split" id="themeDropdown" data-bs-toggle="menu" data-bs-placement="bottom-start lg:bottom-end" aria-expanded="false">
+                                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                                        <span class="visually-hidden">Choose a color theme</span>
+                                    </button>
+                                    <div class="menu" aria-labelledby="themeDropdown">
+                                    <span class="menu-header">Theme</span>
+                                    <hr class="menu-divider">
+                                    <a class="menu-item theme-option" href="#" data-theme="light" aria-label="Switch to light theme">
+                                        <i class="fas fa-sun me-3" aria-hidden="true"></i>
+                                        Light
+                                    </a>
+                                    <a class="menu-item theme-option" href="#" data-theme="dark" aria-label="Switch to dark theme">
+                                        <i class="fas fa-moon me-3" aria-hidden="true"></i>
+                                        Dark
+                                    </a>
+                                    <a class="menu-item theme-option" href="#" data-theme="auto" aria-label="Use system theme preference">
+                                        <i class="fas fa-circle-half-stroke me-3" aria-hidden="true"></i>
+                                        Auto
+                                    </a>
+                                </div>
+                                </div>
                             </li>
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" id="statesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="State menu dropdown to view state details">
+                            <li class="nav-item">
+                                <button type="button" class="btn-outline theme-inverse btn-sm" id="statesDropdown" data-bs-toggle="menu" data-bs-placement="bottom-start lg:bottom-end" aria-expanded="false" aria-label="State menu to view state details">
                                     States
-                                </a>
-                                <ul class="dropdown-menu dropdown-menu-end states-dropdown-menu" aria-labelledby="statesDropdown">
-                                    <li><h6 class="dropdown-item fw-bold">Select a State</h6></li>
-                                    <li><hr class="dropdown-divider"></li>
+                                </button>
+                                <div class="menu states-dropdown-menu" aria-labelledby="statesDropdown">
+                                    <span class="menu-header">Select a State</span>
+                                    <hr class="menu-divider">
                                     <div id="states-dropdown-content" role="group" aria-label="State selection options">
                                         <!-- States will be populated here by JavaScript -->
                                     </div>
-                                </ul>
+                                </div>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" href="https://github.com/Mountain-Technologies-LLC/Mountain-Taxes" target="_blank" rel="noopener noreferrer" aria-label="Visit Mountain Taxes GitHub repository">
@@ -592,56 +475,59 @@
                                 </a>
                             </li>
                         </ul>
-                    </div>
+                        </div>
+                    </dialog>
                 </div>
             </nav>
         </header>
         
-        <main class="container mt-4" role="main">
+        <main class="container mt-7" role="main">
             <div id="main-content" itemprop="mainContentOfPage">
                 <!-- Main application content will be rendered here -->
                 <div class="text-center" role="status" aria-live="polite">
                     <div class="spinner-border" role="status" aria-label="Loading application">
                         <span class="visually-hidden">Loading...</span>
                     </div>
-                    <p class="mt-2">Loading Mountain Taxes...</p>
+                    <p class="mt-3">Loading Mountain Taxes...</p>
                 </div>
             </div>
         </main>
         
         <!-- Disclaimer and Footer -->
         <footer class="container" role="contentinfo">
-            <section class="row mb-4">
+            <section class="row mb-7">
                 <div class="col-12">
-                    <div class="alert alert-secondary" role="complementary" aria-labelledby="disclaimer-heading">
-                        <h6 id="disclaimer-heading" class="alert-heading mb-2">
-                            <i class="fas fa-info-circle me-2" aria-hidden="true"></i>
+                    <div class="alert theme-secondary" role="complementary" aria-labelledby="disclaimer-heading">
+                        <div>
+                        <h6 id="disclaimer-heading" class="alert-heading mb-3">
+                            <i class="fas fa-info-circle me-3" aria-hidden="true"></i>
                             Important Disclaimer
                         </h6>
                         <p class="mb-0 small">
                             The information provided herein is for informational purposes only and should not be construed as tax, legal, or accounting advice. This material has been prepared for general guidance only. Tax laws and rates are subject to change. You should consult your own tax advisor or other qualified professional for guidance specific to your particular circumstances before making any decision or taking any action.
                         </p>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <section class="row mb-4">
-                <div class="col-12 text-center text-muted">
-                    <nav class="mb-4" aria-label="Footer navigation">
+            <section class="row mb-7">
+                <div class="col-12 text-center fg-2">
+                    <nav class="mb-7" aria-label="Footer navigation">
                         <small>
-                            <a href="https://github.com/Mountain-Technologies-LLC/Mountain-Taxes" target="_blank" rel="noopener noreferrer" class="text-muted me-3" aria-label="View source code on GitHub">
+                            <a href="https://github.com/Mountain-Technologies-LLC/Mountain-Taxes" target="_blank" rel="noopener noreferrer" class="fg-2 me-5" aria-label="View source code on GitHub">
                                 <i class="fab fa-github me-1" aria-hidden="true"></i>Source Code
                             </a>
-                            <a href="https://taxfoundation.org/data/all/state/state-income-tax-rates/" target="_blank" rel="noopener noreferrer" class="text-muted me-3" aria-label="View tax data source">
+                            <a href="https://taxfoundation.org/data/all/state/state-income-tax-rates/" target="_blank" rel="noopener noreferrer" class="fg-2 me-5" aria-label="View tax data source">
                                 <i class="fas fa-database me-1" aria-hidden="true"></i>Data Source
                             </a>
-                            <a href="https://anthonyjamespearson.com" target="_blank" rel="noopener noreferrer" class="text-muted" aria-label="About Mountain Technologies LLC">
+                            <a href="https://anthonyjamespearson.com" target="_blank" rel="noopener noreferrer" class="fg-2" aria-label="About Mountain Technologies LLC">
                                 <i class="fas fa-info-circle me-1" aria-hidden="true"></i>About
                             </a>
                         </small>
                     </nav>
 
-                    <address class="mb-2">
+                    <address class="mb-3">
                         <small itemscope itemtype="https://schema.org/Organization">
                             <span itemprop="name">Mountain Technologies LLC</span> © 2025 - All rights reserved<br>
                             By the team at <a href="https://anthonyjamespearson.com" target="_blank" rel="noopener noreferrer" itemprop="url" aria-label="Visit Mountain Technologies LLC website">Mountain Technologies LLC</a> - 
@@ -653,10 +539,7 @@
         </footer>
     </div>
     
-    <!-- Bootstrap JavaScript (Local) -->
-    <script src="/assets/js/bootstrap.bundle.min.js"></script>
-    
-    <!-- Application JavaScript -->
+    <!-- Application JavaScript (bundles Bootstrap 6 JavaScript, see src/bootstrapGlobal.ts) -->
     <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

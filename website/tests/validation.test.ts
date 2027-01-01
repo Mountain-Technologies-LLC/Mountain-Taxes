@@ -292,7 +292,7 @@ describe('UserFeedback', () => {
         
         const messageElement = container?.children[0] as HTMLElement;
         expect(messageElement.textContent).toContain('Test message');
-        expect(messageElement.className).toContain('alert-info');
+        expect(messageElement.className).toContain('theme-info');
     });
 
     test('should clear all messages', () => {

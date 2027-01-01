@@ -4,30 +4,6 @@
  * This service provides toast notifications for user feedback
  */
 
-// Bootstrap Toast interface
-interface BootstrapToast {
-    show(): void;
-    hide(): void;
-}
-
-interface BootstrapToastOptions {
-    autohide?: boolean;
-    delay?: number;
-}
-
-interface BootstrapToastStatic {
-    new(element: Element, options?: BootstrapToastOptions): BootstrapToast;
-    getInstance(element: Element): BootstrapToast | null;
-}
-
-declare global {
-    interface Window {
-        bootstrap?: {
-            Toast: BootstrapToastStatic;
-        };
-    }
-}
-
 export interface ToastOptions {
     /** Toast message */
     message: string;
@@ -62,7 +38,7 @@ export class ToastService {
         if (!this.toastContainer) {
             this.toastContainer = document.createElement('div');
             this.toastContainer.id = 'toast-container';
-            this.toastContainer.className = 'toast-container position-fixed end-0 p-3';
+            this.toastContainer.className = 'toast-container position-fixed end-0 p-5';
             this.toastContainer.style.top = '70px'; // Position below navbar
             this.toastContainer.style.zIndex = '1055';
             document.body.appendChild(this.toastContainer);
@@ -92,19 +68,19 @@ export class ToastService {
         // Create toast element
         const toastElement = document.createElement('div');
         toastElement.id = toastId;
-        toastElement.className = `toast align-items-center ${typeConfig.bgClass} border-0`;
+        toastElement.className = `toast ${typeConfig.themeClass}`;
         toastElement.setAttribute('role', 'alert');
         toastElement.setAttribute('aria-live', 'assertive');
         toastElement.setAttribute('aria-atomic', 'true');
 
         toastElement.innerHTML = `
             <div class="d-flex">
-                <div class="toast-body d-flex align-items-center ${typeConfig.textClass}">
-                    <i class="${typeConfig.iconClass} me-2" aria-hidden="true"></i>
+                <div class="toast-body d-flex align-items-center">
+                    <i class="${typeConfig.iconClass} me-3" aria-hidden="true"></i>
                     ${message}
                 </div>
                 ${showCloseButton ? `
-                    <button type="button" class="btn-close ${typeConfig.closeButtonClass} me-2 m-auto" 
+                    <button type="button" class="btn-close me-3 m-auto" 
                             data-bs-dismiss="toast" aria-label="Close"></button>
                 ` : ''}
             </div>
@@ -113,14 +89,14 @@ export class ToastService {
         // Add to container
         this.toastContainer!.appendChild(toastElement);
 
-        // Initialize Bootstrap toast
-        const bsToast = new window.bootstrap!.Toast(toastElement, {
-            autohide: duration > 0,
-            delay: duration
-        });
-
-        // Show the toast
-        bsToast.show();
+        // Initialize and show the Bootstrap toast (skipped when Bootstrap JS is unavailable)
+        if (window.bootstrap) {
+            const bsToast = new window.bootstrap.Toast(toastElement, {
+                autohide: duration > 0,
+                delay: duration
+            });
+            bsToast.show();
+        }
 
         // Clean up after toast is hidden
         toastElement.addEventListener('hidden.bs.toast', () => {
@@ -138,27 +114,19 @@ export class ToastService {
     private getTypeConfig(type: string, customIconClass?: string) {
         const configs = {
             info: {
-                bgClass: 'text-bg-info',
-                textClass: 'text-white',
-                closeButtonClass: 'btn-close-white',
+                themeClass: 'theme-info',
                 iconClass: customIconClass || 'fas fa-info-circle'
             },
             success: {
-                bgClass: 'text-bg-success',
-                textClass: 'text-white',
-                closeButtonClass: 'btn-close-white',
+                themeClass: 'theme-success',
                 iconClass: customIconClass || 'fas fa-check-circle'
             },
             warning: {
-                bgClass: 'text-bg-warning',
-                textClass: 'text-dark',
-                closeButtonClass: '',
+                themeClass: 'theme-warning',
                 iconClass: customIconClass || 'fas fa-exclamation-triangle'
             },
             error: {
-                bgClass: 'text-bg-danger',
-                textClass: 'text-white',
-                closeButtonClass: 'btn-close-white',
+                themeClass: 'theme-danger',
                 iconClass: customIconClass || 'fas fa-exclamation-circle'
             }
         };

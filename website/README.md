@@ -4,12 +4,12 @@ A TypeScript-based web application for visualizing and comparing state earned in
 
 ## Features
 
-- Interactive Chart.js visualizations with custom HTML legend
-- Bootstrap 5.3 with Bootswatch Flatly theme (local assets)
+- Interactive Chart.js visualizations with a combobox-chips legend
+- Bootstrap 6 (6.0.0-alpha.2) with Bootswatch Brite theme (local assets)
 - TypeScript for type safety
 - Comprehensive testing with Jest and fast-check
 - Responsive design for all devices
-- Accessible HTML legend positioned at bottom-start
+- Accessible state combobox as the chart legend (color-coded chips)
 - **Smart Location Detection**: Automatically selects your state or all states based on location
 - **Filer Details Component**: Filing type selection (Single or Married) with real-time tax calculations
 - **Advanced Income Range Controls**: Step-by functionality with configurable base income
@@ -108,7 +108,7 @@ website/
 │   ├── chartComponent.ts # Chart visualization
 │   ├── filerDetails.ts # Filing type selection component
 │   ├── incomeRangeControls.ts # Income range step controls
-│   ├── stateSelector.ts # Bulk state selection controls
+│   ├── stateSelector.ts # Chart legend: state combobox (chips) and bulk selection controls
 │   ├── locationService.ts # Location detection service
 │   ├── toastService.ts # Toast notification service
 │   ├── themeService.ts # Theme switching service
@@ -138,8 +138,8 @@ website/
 ## Technology Stack
 
 - **TypeScript**: Type-safe JavaScript development
-- **Bootstrap 5.3**: Responsive CSS framework (local assets)
-- **Bootswatch Flatly**: Modern theme for Bootstrap (local assets)
+- **Bootstrap 6 (6.0.0-alpha.2)**: Responsive CSS framework (local assets)
+- **Bootswatch Brite**: Modern theme for Bootstrap (local assets)
 - **Chart.js**: Interactive charts and visualizations
 - **Vite**: Fast build tool and development server
 - **Jest**: Testing framework
@@ -210,12 +210,13 @@ The theme selector is located in the navbar and includes:
 - **Sun Icon**: Light theme option
 - **Moon Icon**: Dark theme option  
 - **Half-Circle Icon**: Auto theme option (follows system preference)
-- **Active State**: Currently selected theme is highlighted
+- **Split Button**: A Bootstrap 6 button group (`.btn-group` + `.menu-toggle-split`): the primary button cycles light, dark, auto; the chevron toggle opens the theme menu
+- **Active State**: Currently selected theme is highlighted with `.menu-item.active`
 - **Responsive Design**: Works seamlessly on all device sizes
 
 #### Technical Implementation
 
-- **Bootstrap Color Mode**: Uses Bootstrap 5.3's native color mode system
+- **Bootstrap Color Mode**: Uses Bootstrap 6's native color mode system
 - **CSS Custom Properties**: Leverages CSS variables for smooth theme transitions
 - **Event-Driven**: Theme changes trigger events for component updates
 - **Error Handling**: Graceful fallback to auto mode if localStorage is unavailable
@@ -290,8 +291,20 @@ The application includes a dedicated Filer Details component positioned above th
 
 The application uses local copies of Bootstrap and Bootswatch assets for improved reliability and offline functionality:
 
-- **Bootstrap CSS**: `public/assets/css/bootstrap.min.css` (Bootswatch Flatly theme)
-- **Bootstrap JS**: `public/assets/js/bootstrap.bundle.min.js`
+- **Bootstrap CSS**: `public/assets/css/bootstrap.min.css` (Bootswatch Brite theme)
+- **Bootstrap JS**: installed from npm and bundled by Vite (`src/bootstrapGlobal.ts`). Bootstrap 6 is ES-module only and no longer creates `window.bootstrap`, so that module re-creates the global used by `toastService.ts` and `router.ts`.
+
+### State Selection (combobox with chips)
+
+There is no separate State Selection card: the chart legend (below the Tax Comparison Chart, `#chart-legend-container`) is the Bootstrap 6 [combobox with multiple selections as chips](https://getbootstrap.com/docs/6.0/forms/combobox/#multiple-selections-as-chips) (`.combobox-control`, `data-bs-multiple="true"`, one `.menu-item` per state). Type to filter, pick states to add chips, and remove a chip to drop the state. The "All States" and "Remove All" buttons remain. `StateSelector` keeps its public API; the chips stay in sync with the chart in both directions (the chart supports several `onLegendUpdate` listeners, so chart changes update the chips). Each chip shows its dataset color (swatch and border via `--state-color`) so it maps to its line; removing a chip removes the dataset, as clicking a selected legend item did. The former `HtmlLegend` component and `.legend-items` markup were removed. Without Bootstrap JavaScript the component still works programmatically.
+
+### Bootstrap 6 upgrade notes
+
+- **Alpha software**: Bootstrap and Bootswatch are pinned to exactly `6.0.0-alpha.2` (npm `next` dist-tag; `latest` is still 5.3.x). The API may change before a stable 6.0 release.
+- The CSS file is Bootswatch 6 Brite: `cp node_modules/bootswatch/dist/brite/bootstrap.min.css public/assets/css/bootstrap.min.css`. Repeat after bumping `bootswatch`.
+- Dropdowns are now Menus (`data-bs-toggle="menu"`, `.menu`, `.menu-item`); the collapsed navbar is a Drawer (`<dialog class="drawer">`); buttons use `btn-solid`/`btn-outline` + `theme-*`; alerts/toasts/badges use `theme-*`; responsive classes use prefixes (`md:col-6`); `text-muted` is `fg-2`; the spacing scale was renumbered (`me-2` is now `me-3`).
+- Menus: the theme and Tax Year menus are split button menus (the Tax Year main button only shows the year and does nothing; its chevron toggle opens the menu); the States menu is a button toggle (`<button data-bs-toggle="menu">`) because it has no separate primary action. Selected `.btn-outline` buttons (`btn-check` toggles, `.active`, open menu toggles) keep Brite's elevated look through a rule in `index.html`, because Brite only elevates on `:hover`. Step by and Filing Type are flush `.btn-group`s with no custom margins.
+- Browser support is raised to Chrome/Edge 138, Firefox 147, Safari 26.
 
 These assets are served locally instead of relying on CDN links, ensuring the application works reliably in all environments.
 
@@ -316,7 +329,7 @@ The application automatically detects the user's location to provide intelligent
 - **Toast Notifications**: Friendly toast notifications positioned below the navbar about location detection and selection
 - **Auto-Dismissing Messages**: Toast messages automatically disappear after 5-6 seconds
 - **Loading Indicators**: Shows progress while detecting location
-- **Manual Override**: Users can always add/remove states using the interactive legend
+- **Manual Override**: Users can always add/remove states using the chart legend chips
 - **No Tracking**: Location data is used only for initial selection and not stored
 
 ### Privacy & Security

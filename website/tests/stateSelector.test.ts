@@ -170,13 +170,13 @@ describe('StateSelector Component', () => {
             stateSelector.selectAllStates();
             expect(removeAllBtn.disabled).toBe(false);
             expect(allStatesBtn.textContent?.trim()).toBe('All Selected');
-            expect(allStatesBtn.classList.contains('btn-success')).toBe(true);
+            expect(allStatesBtn.classList.contains('theme-success')).toBe(true);
             
             // After removing all states
             stateSelector.removeAllStates();
             expect(removeAllBtn.disabled).toBe(true);
             expect(allStatesBtn.textContent?.trim()).toBe('All States');
-            expect(allStatesBtn.classList.contains('btn-primary')).toBe(true);
+            expect(allStatesBtn.classList.contains('theme-primary')).toBe(true);
         });
     });
 
@@ -278,9 +278,9 @@ describe('StateSelector Component', () => {
             const removeAllBtn = document.getElementById('remove-all-btn') as HTMLButtonElement;
             
             expect(allStatesBtn.textContent?.trim()).toBe('All Selected');
-            expect(allStatesBtn.classList.contains('btn-success')).toBe(true);
+            expect(allStatesBtn.classList.contains('theme-success')).toBe(true);
             expect(removeAllBtn.disabled).toBe(false);
-            expect(removeAllBtn.classList.contains('btn-outline-danger')).toBe(true);
+            expect(removeAllBtn.classList.contains('theme-danger')).toBe(true);
         });
 
         test('should remove all states functionality', () => {
@@ -310,9 +310,9 @@ describe('StateSelector Component', () => {
             const removeAllBtn = document.getElementById('remove-all-btn') as HTMLButtonElement;
             
             expect(allStatesBtn.textContent?.trim()).toBe('All States');
-            expect(allStatesBtn.classList.contains('btn-primary')).toBe(true);
+            expect(allStatesBtn.classList.contains('theme-primary')).toBe(true);
             expect(removeAllBtn.disabled).toBe(true);
-            expect(removeAllBtn.classList.contains('btn-secondary')).toBe(true);
+            expect(removeAllBtn.classList.contains('theme-secondary')).toBe(true);
         });
 
         test('should verify bulk operation UI state consistency', () => {

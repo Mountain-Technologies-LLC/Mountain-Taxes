@@ -40,14 +40,6 @@ jest.mock('../src/router', () => ({
     }))
 }));
 
-jest.mock('../src/htmlLegend', () => ({
-    HtmlLegend: jest.fn().mockImplementation(() => ({
-        updateLegend: jest.fn(),
-        getContainer: jest.fn(),
-        destroy: jest.fn()
-    }))
-}));
-
 jest.mock('../src/filerDetails', () => ({
     FilerDetails: jest.fn().mockImplementation(() => ({
         render: jest.fn()
@@ -120,7 +112,7 @@ describe('Main Application Tests', () => {
 
         // Add Bootstrap CSS link
         const bootstrapLink = document.createElement('link');
-        bootstrapLink.href = 'https://cdn.jsdelivr.net/npm/bootswatch@5.3.2/dist/brite/bootstrap.min.css';
+        bootstrapLink.href = 'https://cdn.jsdelivr.net/npm/bootswatch@6.0.0-alpha.2/dist/brite/bootstrap.min.css';
         bootstrapLink.rel = 'stylesheet';
         document.head.appendChild(bootstrapLink);
 

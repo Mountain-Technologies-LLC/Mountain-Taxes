@@ -20,7 +20,7 @@ This document summarizes the successful completion of the final integration and 
 - **Chart Visualization**: Dynamic line charts with multiple state comparisons
 - **State Management**: Proper selection, deselection, and bulk operations
 - **Income Range Adjustments**: Correct handling of 10k, 100k, 1m, 10m increments
-- **Responsive Design**: Mobile-optimized layout with Bootstrap 5.3 and Bootswatch Brite theme
+- **Responsive Design**: Mobile-optimized layout with Bootstrap 6 (6.0.0-alpha.2) and Bootswatch Brite theme
 - **Error Handling**: Graceful handling of invalid inputs and edge cases
 
 ### ✅ Build Pipeline Verification
@@ -56,7 +56,7 @@ This document summarizes the successful completion of the final integration and 
 
 ### Technical Implementation
 - ✅ TypeScript with strict type checking
-- ✅ Bootstrap 5.3 with Bootswatch Brite theme
+- ✅ Bootstrap 6 (6.0.0-alpha.2) with Bootswatch Brite theme
 - ✅ Chart.js integration for interactive visualizations
 - ✅ Responsive design for mobile and desktop
 - ✅ Comprehensive error handling and validation
@@ -145,7 +145,7 @@ Task 15 (Final Integration and Testing) has been successfully completed. The Mou
   - New `Navbar` component with comprehensive state dropdown functionality
   - Responsive design optimized for mobile and desktop screens
   - Alphabetical state listing with tax status indicators
-  - Bootstrap 5.3 dropdown integration with accessibility features
+  - Bootstrap 6 (6.0.0-alpha.2) dropdown integration with accessibility features
   - Router integration for seamless navigation to state detail pages
 - **Components Added**:
   - `website/src/navbar.ts`: Main navbar component with dropdown logic
@@ -234,7 +234,7 @@ Task 15 (Final Integration and Testing) has been successfully completed. The Mou
   - **Filing Type Selection**: Radio button toggle between Single and Married filing types
   - **Default State**: Defaults to Single filing type on initialization
   - **Real-time Updates**: Automatically recalculates and updates tax chart when filing type changes
-  - **Bootstrap Integration**: Uses Bootstrap 5.3 button groups and card styling for consistent appearance
+  - **Bootstrap Integration**: Uses Bootstrap 6 (6.0.0-alpha.2) button groups and card styling for consistent appearance
   - **Accessibility**: Full keyboard navigation, ARIA labels, and screen reader support
 - **Components Added**:
   - `website/src/filerDetails.ts`: Main component with filing type selection logic
@@ -323,7 +323,7 @@ Task 15 (Final Integration and Testing) has been successfully completed. The Mou
 - **Change**: Replaced location detection alerts with modern toast notifications positioned below the navbar
 - **Implementation**:
   - **Toast Service**: New `ToastService` class providing comprehensive toast notification functionality
-  - **Bootstrap Integration**: Uses Bootstrap 5.3 toast components with proper styling and animations
+  - **Bootstrap Integration**: Uses Bootstrap 6 (6.0.0-alpha.2) toast components with proper styling and animations
   - **Multiple Toast Types**: Support for info, success, warning, and error toasts with appropriate icons
   - **Location-Specific Toasts**: Specialized `showLocationToast()` method for location detection feedback
   - **Auto-Positioning**: Toasts appear below the navbar with proper z-index and responsive positioning
@@ -347,7 +347,7 @@ Task 15 (Final Integration and Testing) has been successfully completed. The Mou
 - **Integration Points**:
   - **Location Detection**: Replaces alert-based status messages with toast notifications
   - **Main Application**: Toast service available throughout the application
-  - **Bootstrap Framework**: Leverages existing Bootstrap 5.3 infrastructure
+  - **Bootstrap Framework**: Leverages existing Bootstrap 6 (6.0.0-alpha.2) infrastructure
   - **Font Awesome Icons**: Uses Font Awesome 6.4.0 for consistent iconography
 - **API Features**:
   - **Convenience Methods**: `showInfo()`, `showSuccess()`, `showWarning()`, `showError()`
@@ -363,7 +363,7 @@ Task 15 (Final Integration and Testing) has been successfully completed. The Mou
 - **Implementation**:
   - **Theme Service**: New `ThemeService` class providing complete theme management functionality
   - **Three Theme Options**: Light, Dark, and Auto (follows system preference) themes
-  - **Bootstrap Integration**: Uses Bootstrap 5.3's native Color Mode system with CSS custom properties
+  - **Bootstrap Integration**: Uses Bootstrap 6 (6.0.0-alpha.2)'s native Color Mode system with CSS custom properties
   - **Persistent Storage**: Theme selection saved in localStorage and restored on page reload
   - **System Integration**: Auto mode respects OS-level dark/light mode preferences
   - **Accessibility Enhancement**: Card titles optimized for readability with black text in dark mode
@@ -395,7 +395,7 @@ Task 15 (Final Integration and Testing) has been successfully completed. The Mou
   - **Auto Theme**: Automatically switches based on system preferences with half-circle icon
 - **Integration Points**:
   - **Navbar Component**: Theme dropdown integrated into existing navigation structure
-  - **Bootstrap Framework**: Uses Bootstrap 5.3's native Color Mode system
+  - **Bootstrap Framework**: Uses Bootstrap 6 (6.0.0-alpha.2)'s native Color Mode system
   - **DOM Management**: Applies themes to both `html` and `body` elements for compatibility
   - **Event System**: Theme change listeners for component synchronization
 - **API Features**:
@@ -431,7 +431,7 @@ Task 15 (Final Integration and Testing) has been successfully completed. The Mou
 - **Feature**: Added comprehensive legal disclaimer footer to protect against liability and clarify informational nature of content
 - **Implementation**:
   - **Footer Placement**: Positioned at the bottom of the page before closing body tag for maximum visibility
-  - **Bootstrap Alert Styling**: Uses Bootstrap 5.3 secondary alert component with proper styling and spacing
+  - **Bootstrap Alert Styling**: Uses Bootstrap 6 (6.0.0-alpha.2) secondary alert component with proper styling and spacing
   - **Professional Content**: Clear disclaimer about informational purposes and recommendation to consult qualified professionals
   - **Accessibility**: Includes proper ARIA attributes (`role="complementary"`, `aria-label="Legal disclaimer"`)
   - **Icon Integration**: Uses Font Awesome info-circle icon for visual clarity
@@ -441,7 +441,7 @@ Task 15 (Final Integration and Testing) has been successfully completed. The Mou
   - **Responsive Design**: Footer adapts to all screen sizes using Bootstrap container and grid system
   - **Professional Appearance**: Clean, readable design that doesn't interfere with main content
   - **Semantic HTML**: Uses proper footer element and complementary role for accessibility
-  - **Bootstrap Integration**: Leverages existing Bootstrap 5.3 styling for consistency
+  - **Bootstrap Integration**: Leverages existing Bootstrap 6 (6.0.0-alpha.2) styling for consistency
 - **Legal Protection**: Provides important disclaimers about:
   - Informational purposes only
   - Not tax, legal, or accounting advice
@@ -526,3 +526,22 @@ Task 15 (Final Integration and Testing) has been successfully completed. The Mou
 - **Validation**: All 383 tests pass including 31 new SEO tests, TypeScript compilation succeeds, comprehensive SEO validation completed
 
 **Status**: ✅ COMPLETE - Ready for Production Deployment
+
+### Bootstrap 6 / Bootswatch 6 Upgrade
+- **Versions**: `bootstrap` and `bootswatch` pinned to `6.0.0-alpha.2` (pre-release; may change).
+- **JavaScript**: bundled by Vite through `src/bootstrapGlobal.ts`, which sets `window.bootstrap` (Bootstrap 6 ships ES modules only). Typings in `src/bootstrapTypes.d.ts`.
+- **Markup**: dropdowns to Menu, navbar collapse to Drawer, `btn-check` labels wrap their inputs, `theme-*` classes replace button/alert/badge/toast color classes, breadcrumbs use `breadcrumb-link`/`breadcrumb-divider`.
+- **Fix**: `ToastService` no longer throws when Bootstrap JavaScript is missing.
+
+### Chart Legend is the State Combobox (Bootstrap 6 chips)
+- **Change**: The separate State Selection card was removed. The chart legend (`#chart-legend-container`, under the Tax Comparison Chart) is now the combobox, rendered by `StateSelector`; `HtmlLegend` (`htmlLegend.ts`, its tests and `.legend-items` CSS) was deleted. Chips carry the dataset color (`--state-color`) and removing one removes the dataset (same as clicking a selected legend item before). It uses the Bootstrap 6 combobox with multiple selections as chips (type to filter, pick states, remove chips), keeping the "All States" and "Remove All" buttons.
+- **Sync**: `StateSelector` keeps its public API. It listens to `change.bs.combobox` and updates the chart; it also registers an `onLegendUpdate` listener (the chart now supports multiple listeners) so legend toggles update the chips.
+- **Accessibility**: visible `<label>`, `aria-label` on the option menu, Bootstrap's keyboard handling and named chip remove buttons.
+- **Testing**: `tests/stateSelectorCombobox.test.ts` covers rendering, pick/remove, bulk buttons, legend sync and the no-Bootstrap fallback using a fake Combobox.
+
+### Bootstrap 6 Menus, Selected Buttons and Button Groups
+- **Menus**: the navbar theme menu is a split button menu (`.btn-group` with a cycle-theme primary button `#themeCycleBtn` and a `.menu-toggle-split` toggle `#themeDropdown`); the Tax Year menu (`#year-selector-dropdown`) is a split button menu too, whose main button `#yearMainBtn` shows the year label and deliberately does nothing while the `.menu-toggle-split` toggle `#yearDropdownBtn` opens the menu; the States menu is a `<button data-bs-toggle="menu">` toggle instead of a `nav-link` anchor. `Navbar` gained `cycleTheme()`.
+- **Selected state**: Bootswatch Brite elevates `.btn-outline` only on `:hover` and ignores a checked `.btn-check` (its unlayered rule overrides Bootstrap's layered `:has(input:checked)` background). `index.html` now applies the same elevation and the v6 active colors to `.btn-outline.btn-check:has(input:checked)`, `.active`, `[aria-pressed="true"]` and `.show`.
+- **Button groups**: removed the `margin: 2px` on `.income-controls` buttons, so Step by is flush.
+- **Lint**: `no-undef` is off for `.ts` files (TypeScript checks globals; fixes `BootstrapCombobox`).
+- **Testing**: `tests/navbar.test.ts`, `tests/incomeRangeControls.test.ts` and `tests/seo.test.ts` cover the split button, group markup and CSS rules.

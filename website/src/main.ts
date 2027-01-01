@@ -2,15 +2,16 @@
  * Mountain Taxes - Main Application Entry Point
  * 
  * This TypeScript application provides interactive visualization of state earned income tax obligations
- * using Chart.js and Bootstrap v5.3 with Bootswatch Brite theme.
+ * using Chart.js and Bootstrap v6 (6.0.0-alpha.2) with Bootswatch Brite theme.
  */
 
+// Bootstrap 6 JavaScript (ES module; creates window.bootstrap). Must load first.
+import './bootstrapGlobal';
 // Import Chart.js and register components
 import { Chart, registerables } from 'chart.js';
 import { TaxChart } from './chartComponent';
 import { StateSelector } from './stateSelector';
 import { IncomeRangeControls } from './incomeRangeControls';
-import { HtmlLegend } from './htmlLegend';
 import { FilerDetails } from './filerDetails';
 import { Router, StateDetailView } from './router';
 import { Navbar } from './navbar';
@@ -28,7 +29,6 @@ class MountainTaxesApp {
     private taxChart: TaxChart | null = null;
     private stateSelector: StateSelector | null = null;
     private incomeRangeControls: IncomeRangeControls | null = null;
-    private htmlLegend: HtmlLegend | null = null;
     private filerDetails: FilerDetails | null = null;
     private navbar: Navbar | null = null;
     private router: Router;
@@ -151,17 +151,17 @@ class MountainTaxesApp {
             <article>
                 <header class="row">
                     <div class="col-12">
-                        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4">
+                        <div class="d-flex flex-column md:flex-row justify-content-between align-items-start md:align-items-center mb-7">
                             <div>
-                                <h1 class="mb-2 mb-md-0">State Income Taxes—On Earned Income</h1>
-                                <p class="lead mb-0">Compare state earned income tax obligations across different income levels for all 50 US states</p>
-                                <p class="text-muted small mt-2 mb-0">Interactive tax calculator and visualization tool for informed financial planning</p>
+                                <h1 class="mb-3 md:mb-0">State Income Taxes—On Earned Income</h1>
+                                <p class="fs-lg fw-light mb-0">Compare state earned income tax obligations across different income levels for all 50 US states</p>
+                                <p class="fg-2 small mt-3 mb-0">Interactive tax calculator and visualization tool for informed financial planning</p>
                             </div>
                         </div>
                     </div>
                 </header>
                 
-                <section class="row mb-4" aria-labelledby="filer-details-heading">
+                <section class="row mb-7" aria-labelledby="filer-details-heading">
                     <div class="col-12">
                         <div id="filer-details-container">
                             <!-- Filer Details will be rendered here -->
@@ -169,36 +169,35 @@ class MountainTaxesApp {
                     </div>
                 </section>
                 
-                <section class="chart-section-full mb-4" aria-labelledby="chart-heading">
+                <section class="chart-section-full mb-7" aria-labelledby="chart-heading">
                     <div>
                         <div class="card">
-                            <div class="card-header bg-primary d-flex justify-content-between align-items-center">
+                            <div class="card-header bg-primary flex-row justify-content-between align-items-center">
                                 <h2 id="chart-heading" class="card-title mb-0 h5">
-                                    <i class="fas fa-chart-line me-2" aria-hidden="true"></i>
+                                    <i class="fas fa-chart-line me-3" aria-hidden="true"></i>
                                     Tax Comparison Chart
                                 </h2>
-                                <div class="dropdown" id="year-selector-dropdown">
-                                    <button class="btn btn-sm btn-outline-dark dropdown-toggle fw-semibold" type="button" id="yearDropdownBtn" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Select tax year">
+                                <div id="year-selector-dropdown" class="btn-group" role="group" aria-label="Tax year">
+                                    <button class="btn-outline theme-inverse btn-sm fw-semibold" type="button" id="yearMainBtn">
                                         <i class="fas fa-calendar-alt me-1" aria-hidden="true"></i>
                                         <span id="year-dropdown-label">2026</span>
                                     </button>
-                                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="yearDropdownBtn">
-                                        <li><h6 class="dropdown-item fw-bold">Tax Year</h6></li>
-                                        <li><hr class="dropdown-divider"></li>
-                                        <li>
-                                            <a class="dropdown-item year-option" href="#" data-year="2026" aria-label="View 2026 tax data">
-                                                2026 <span class="badge bg-primary ms-1">Latest</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class="dropdown-item year-option" href="#" data-year="2025" aria-label="View 2025 tax data">
-                                                2025
-                                            </a>
-                                        </li>
-                                    </ul>
+                                    <button class="btn-outline theme-inverse btn-sm menu-toggle-split" type="button" id="yearDropdownBtn" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false" aria-label="Select tax year">
+                                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                                    </button>
+                                    <div class="menu" aria-labelledby="yearDropdownBtn">
+                                        <span class="menu-header">Tax Year</span>
+                                        <hr class="menu-divider">
+                                        <a class="menu-item year-option" href="#" data-year="2026" aria-label="View 2026 tax data">
+                                            2026 <span class="badge theme-primary ms-1">Latest</span>
+                                        </a>
+                                        <a class="menu-item year-option" href="#" data-year="2025" aria-label="View 2025 tax data">
+                                            2025
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="card-body p-3">
+                            <div class="card-body p-5">
                                 <div class="chart-container">
                                     <canvas id="tax-chart" role="img" aria-label="tax comparison chart showing tax obligations across income levels for selected states" aria-describedby="chart-description"></canvas>
                                     <div id="chart-description" class="visually-hidden">
@@ -207,20 +206,20 @@ class MountainTaxesApp {
                                         The chart updates in real-time as you modify income ranges and state selections.
                                     </div>
                                 </div>
-                                <div id="chart-legend-container" role="region" aria-label="Chart legend">
-                                    <!-- HTML Legend will be rendered here -->
+                                <div id="chart-legend-container" role="region" aria-label="Chart legend and state selection">
+                                    <!-- State combobox (chips) legend will be rendered here -->
                                 </div>
                             </div>
                         </div>
                     </div>
                 </section>
                 
-                <section class="row mb-4">
-                    <div class="col-12 mb-3">
+                <section class="row mb-7">
+                    <div class="col-12 mb-5">
                         <div class="card">
                             <div class="card-header bg-primary">
                                 <h2 class="card-title mb-0 h5" id="income-controls-heading">
-                                    <i class="fas fa-sliders-h me-2" aria-hidden="true"></i>
+                                    <i class="fas fa-sliders-h me-3" aria-hidden="true"></i>
                                     Income Range Controls
                                 </h2>
                             </div>
@@ -232,27 +231,12 @@ class MountainTaxesApp {
                         </div>
                     </div>
                     
-                    <div class="col-12">
-                        <div class="card">
-                            <div class="card-header bg-primary">
-                                <h2 class="card-title mb-0 h5" id="state-selection-heading">
-                                    <i class="fas fa-map-marker-alt me-2" aria-hidden="true"></i>
-                                    State Selection
-                                </h2>
-                            </div>
-                            <div class="card-body">
-                                <div id="state-selector-container" role="region" aria-labelledby="state-selection-heading">
-                                    <!-- State selector will be rendered here -->
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                 </section>
 
-                <section class="row mb-4" aria-labelledby="data-source-heading">
+                <section class="row mb-7" aria-labelledby="data-source-heading">
                     <div class="col-12">
                         <div class="card">
-                            <div class="card-body text-center text-muted">
+                            <div class="card-body text-center fg-2">
                                 <h3 id="data-source-heading" class="visually-hidden">Data Source Information</h3>
                                 <small>
                                     Tax data sourced from <a href="https://taxfoundation.org/data/all/state/state-income-tax-rates/" target="_blank" rel="noopener noreferrer" aria-label="View Tax Foundation state income tax rates data">Tax Foundation</a> state income tax rates (2025 &amp; 2026). 
@@ -289,14 +273,11 @@ class MountainTaxesApp {
             // Initialize the filer details
             this.filerDetails = new FilerDetails('filer-details-container', this.taxChart);
             
-            // Initialize the HTML legend
-            this.htmlLegend = new HtmlLegend('chart-legend-container', this.taxChart);
-            
             // Initialize the income range controls
             this.incomeRangeControls = new IncomeRangeControls('income-range-controls', this.taxChart);
             
-            // Initialize the state selector
-            this.stateSelector = new StateSelector('state-selector-container', this.taxChart);
+            // Initialize the state selector (the chart legend: combobox with state chips)
+            this.stateSelector = new StateSelector('chart-legend-container', this.taxChart);
             
             // Apply location-based default state selection
             await this.applyLocationBasedDefaults();
@@ -309,7 +290,7 @@ class MountainTaxesApp {
     }
 
     /**
-     * Set up the year selector dropdown in the chart card-header
+     * Set up the year selector split button menu in the chart card-header (the main button #yearMainBtn intentionally has no handler)
      */
     private setupYearSelector(): void {
         document.querySelectorAll('.year-option').forEach(el => {
@@ -383,9 +364,11 @@ class MountainTaxesApp {
             mainContent.innerHTML = `
                 <div class="row">
                     <div class="col-12">
-                        <div class="alert alert-danger" role="alert">
-                            <h4 class="alert-heading">Error</h4>
-                            <p>${message}</p>
+                        <div class="alert theme-danger" role="alert">
+                            <div>
+                                <h4 class="alert-heading">Error</h4>
+                                <p>${message}</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -412,13 +395,6 @@ class MountainTaxesApp {
      */
     public getIncomeRangeControls(): IncomeRangeControls | null {
         return this.incomeRangeControls;
-    }
-
-    /**
-     * Get the HTML legend instance
-     */
-    public getHtmlLegend(): HtmlLegend | null {
-        return this.htmlLegend;
     }
 
     /**

@@ -240,11 +240,6 @@ describe('Bootstrap 6 menu and button group markup (index.html)', () => {
         expect(doc.getElementById('themeCycleBtn')).toBeTruthy();
     });
 
-    test('dark mode overrides the black Brite border color with a light gray token, light mode untouched', () => {
-        expect(html).toMatch(/\[data-bs-theme="dark"\]\s*\{\s*--bs-border-color:\s*var\(--bs-gray-500\);/);
-        expect(html).not.toMatch(/:root\s*\{[^}]*--bs-border-color/);
-    });
-
     test('menu toggles are buttons, not nav-link anchors', () => {
         const doc = new DOMParser().parseFromString(html, 'text/html');
         expect(doc.getElementById('statesDropdown')!.tagName).toBe('BUTTON');

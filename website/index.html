@@ -352,6 +352,12 @@
         /* Dark mode card title improvements */
         [data-bs-theme="dark"] .card-header.bg-primary .card-title,
         [data-bs-theme="dark"] .card-header.bg-primary h5,
+        /* Brite sets --bs-border-color to black in :root with no dark override, so card, alert,
+           form-control and button borders vanish on the dark page. Use a light gray in dark mode only. */
+        [data-bs-theme="dark"] {
+            --bs-border-color: var(--bs-gray-500);
+        }
+
         [data-bs-theme="dark"] .card-header.bg-primary i {
             color: #000000 !important;
         }

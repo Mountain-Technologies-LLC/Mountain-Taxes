@@ -210,7 +210,8 @@ The theme selector is located in the navbar and includes:
 - **Sun Icon**: Light theme option
 - **Moon Icon**: Dark theme option  
 - **Half-Circle Icon**: Auto theme option (follows system preference)
-- **Active State**: Currently selected theme is highlighted
+- **Split Button**: A Bootstrap 6 button group (`.btn-group` + `.menu-toggle-split`): the primary button cycles light, dark, auto; the chevron toggle opens the theme menu
+- **Active State**: Currently selected theme is highlighted with `.menu-item.active`
 - **Responsive Design**: Works seamlessly on all device sizes
 
 #### Technical Implementation
@@ -302,6 +303,7 @@ There is no separate State Selection card: the chart legend (below the Tax Compa
 - **Alpha software**: Bootstrap and Bootswatch are pinned to exactly `6.0.0-alpha.2` (npm `next` dist-tag; `latest` is still 5.3.x). The API may change before a stable 6.0 release.
 - The CSS file is Bootswatch 6 Brite: `cp node_modules/bootswatch/dist/brite/bootstrap.min.css public/assets/css/bootstrap.min.css`. Repeat after bumping `bootswatch`.
 - Dropdowns are now Menus (`data-bs-toggle="menu"`, `.menu`, `.menu-item`); the collapsed navbar is a Drawer (`<dialog class="drawer">`); buttons use `btn-solid`/`btn-outline` + `theme-*`; alerts/toasts/badges use `theme-*`; responsive classes use prefixes (`md:col-6`); `text-muted` is `fg-2`; the spacing scale was renumbered (`me-2` is now `me-3`).
+- Menus: the theme menu is a split button menu; the States and Tax Year menus are button toggles (`<button data-bs-toggle="menu">`) because they have no separate primary action. Selected `.btn-outline` buttons (`btn-check` toggles, `.active`, open menu toggles) keep Brite's elevated look through a rule in `index.html`, because Brite only elevates on `:hover`. Step by and Filing Type are flush `.btn-group`s with no custom margins.
 - Browser support is raised to Chrome/Edge 138, Firefox 147, Safari 26.
 
 These assets are served locally instead of relying on CDN links, ensuring the application works reliably in all environments.

@@ -22,6 +22,12 @@
     "prefer-const": "error",
     "no-var": "error"
   },
+  "overrides": [
+    {
+      "files": ["*.ts"],
+      "rules": { "no-undef": "off" }
+    }
+  ],
   "ignorePatterns": [
     "dist/",
     "node_modules/",

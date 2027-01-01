@@ -53,11 +53,15 @@ function setupDOM(): void {
                     <div class="drawer-body">
                     <ul class="navbar-nav lg:ms-auto">
                         <li class="nav-item">
-                            <a class="nav-link" href="#" id="themeDropdown" role="button" data-bs-toggle="menu">
-                                <i id="theme-icon" class="fas fa-circle-half-stroke me-1"></i>
-                                <span id="theme-label">Auto</span>
-                            </a>
-                            <div class="menu">
+                            <div class="btn-group" role="group" aria-label="Color theme">
+                                <button type="button" class="btn-outline theme-inverse btn-sm" id="themeCycleBtn">
+                                    <i id="theme-icon" class="fas fa-circle-half-stroke me-1"></i>
+                                    <span id="theme-label">Auto</span>
+                                </button>
+                                <button type="button" class="btn-outline theme-inverse btn-sm menu-toggle-split" id="themeDropdown" data-bs-toggle="menu">
+                                    <span class="visually-hidden">Choose a color theme</span>
+                                </button>
+                                <div class="menu">
                                 <span class="menu-header">Theme</span>
                                 <hr class="menu-divider">
                                 <a class="menu-item theme-option" href="#" data-theme="light">
@@ -72,12 +76,13 @@ function setupDOM(): void {
                                     <i class="fas fa-circle-half-stroke me-3"></i>
                                     Auto
                                 </a>
+                                </div>
                             </div>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#" id="statesDropdown" role="button" data-bs-toggle="menu">
+                            <button type="button" class="btn-outline theme-inverse btn-sm" id="statesDropdown" data-bs-toggle="menu">
                                 States
-                            </a>
+                            </button>
                             <div class="menu states-dropdown-menu">
                                 <span class="menu-header">Select a State</span>
                                 <hr class="menu-divider">
@@ -351,7 +356,8 @@ describe('Navbar Component', () => {
     describe('Accessibility', () => {
         test('should include proper ARIA attributes', () => {
             const dropdownToggle = document.getElementById('statesDropdown');
-            expect(dropdownToggle?.getAttribute('role')).toBe('button');
+            expect(dropdownToggle?.tagName).toBe('BUTTON');
+            expect(dropdownToggle?.getAttribute('data-bs-toggle')).toBe('menu');
         });
 
         test('should include title attributes for better accessibility', () => {
@@ -423,6 +429,26 @@ describe('Navbar Component', () => {
             
             expect(preventDefaultSpy).toHaveBeenCalled();
             expect(navbar.getThemeService().getCurrentTheme()).toBe('light');
+        });
+
+        test('primary half of the theme split button cycles light, dark, auto', () => {
+            const cycleButton = document.getElementById('themeCycleBtn') as HTMLElement;
+            const themeService = navbar.getThemeService();
+            themeService.setTheme('light');
+
+            cycleButton.click();
+            expect(themeService.getCurrentTheme()).toBe('dark');
+            cycleButton.click();
+            expect(themeService.getCurrentTheme()).toBe('auto');
+            cycleButton.click();
+            expect(themeService.getCurrentTheme()).toBe('light');
+        });
+
+        test('theme menu toggle sits in the same button group as the primary action', () => {
+            const toggle = document.getElementById('themeDropdown') as HTMLElement;
+            expect(toggle.classList.contains('menu-toggle-split')).toBe(true);
+            expect(toggle.parentElement?.classList.contains('btn-group')).toBe(true);
+            expect(toggle.previousElementSibling?.id).toBe('themeCycleBtn');
         });
 
         test('should update theme display when theme changes', () => {

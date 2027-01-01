@@ -133,6 +133,13 @@ export class Navbar {
         document.addEventListener('click', (event) => {
             const target = event.target as HTMLElement;
             
+            // Primary half of the theme split button: cycle to the next theme
+            if (target.closest('#themeCycleBtn')) {
+                event.preventDefault();
+                this.cycleTheme();
+                return;
+            }
+
             // Check if clicked element is a theme option
             if (target.classList.contains('theme-option')) {
                 event.preventDefault();
@@ -196,6 +203,15 @@ export class Navbar {
                 this.closeDropdown();
             }
         });
+    }
+
+    /**
+     * Switch to the next theme in the menu order (light, dark, auto)
+     */
+    private cycleTheme(): void {
+        const modes = this.themeService.getAvailableThemes().map(theme => theme.mode);
+        const next = modes[(modes.indexOf(this.themeService.getCurrentTheme()) + 1) % modes.length];
+        this.themeService.setTheme(next);
     }
 
     /**

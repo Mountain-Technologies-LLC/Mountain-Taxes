@@ -177,10 +177,13 @@ class MountainTaxesApp {
                                     <i class="fas fa-chart-line me-3" aria-hidden="true"></i>
                                     Tax Comparison Chart
                                 </h2>
-                                <div id="year-selector-dropdown">
-                                    <button class="btn-outline theme-inverse btn-sm fw-semibold" type="button" id="yearDropdownBtn" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false" aria-label="Select tax year">
+                                <div id="year-selector-dropdown" class="btn-group" role="group" aria-label="Tax year">
+                                    <button class="btn-outline theme-inverse btn-sm fw-semibold" type="button" id="yearMainBtn">
                                         <i class="fas fa-calendar-alt me-1" aria-hidden="true"></i>
                                         <span id="year-dropdown-label">2026</span>
+                                    </button>
+                                    <button class="btn-outline theme-inverse btn-sm menu-toggle-split" type="button" id="yearDropdownBtn" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false" aria-label="Select tax year">
+                                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
                                     </button>
                                     <div class="menu" aria-labelledby="yearDropdownBtn">
                                         <span class="menu-header">Tax Year</span>
@@ -287,7 +290,7 @@ class MountainTaxesApp {
     }
 
     /**
-     * Set up the year selector dropdown in the chart card-header
+     * Set up the year selector split button menu in the chart card-header (the main button #yearMainBtn intentionally has no handler)
      */
     private setupYearSelector(): void {
         document.querySelectorAll('.year-option').forEach(el => {

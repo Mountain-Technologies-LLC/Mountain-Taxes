@@ -250,3 +250,31 @@ describe('Bootstrap 6 menu and button group markup (index.html)', () => {
         expect(html).not.toMatch(/\.income-controls :is\(\.btn-check, \.btn-outline\) \{\s*margin/);
     });
 });
+
+describe('Tax year split button menu (src/main.ts)', () => {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const src: string = require('fs').readFileSync(require('path').join(__dirname, '../src/main.ts'), 'utf8');
+    const html = src.slice(src.indexOf('<div id="year-selector-dropdown"'), src.indexOf('<div class="card-body p-5">'));
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+
+    test('is a btn-group with a plain main button and a menu-toggle-split chevron toggle', () => {
+        const group = doc.getElementById('year-selector-dropdown')!;
+        const main = doc.getElementById('yearMainBtn')!;
+        const toggle = doc.getElementById('yearDropdownBtn')!;
+        expect(group.classList.contains('btn-group')).toBe(true);
+        expect(main.tagName).toBe('BUTTON');
+        expect(main.getAttribute('type')).toBe('button');
+        expect(main.hasAttribute('disabled')).toBe(false);
+        expect(main.hasAttribute('data-bs-toggle')).toBe(false);
+        expect(main.querySelector('#year-dropdown-label')).toBeTruthy();
+        expect(toggle.classList.contains('menu-toggle-split')).toBe(true);
+        expect(toggle.getAttribute('data-bs-toggle')).toBe('menu');
+        expect(toggle.getAttribute('aria-label')).toBe('Select tax year');
+        expect(toggle.parentElement).toBe(group);
+    });
+
+    test('main button has no handler in setupYearSelector', () => {
+        expect(src).not.toMatch(/(getElementById|querySelector)\(['"]#?yearMainBtn/);
+        expect(html).not.toMatch(/onclick/i);
+    });
+});

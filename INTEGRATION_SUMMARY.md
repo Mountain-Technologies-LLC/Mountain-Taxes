@@ -540,7 +540,7 @@ Task 15 (Final Integration and Testing) has been successfully completed. The Mou
 - **Testing**: `tests/stateSelectorCombobox.test.ts` covers rendering, pick/remove, bulk buttons, legend sync and the no-Bootstrap fallback using a fake Combobox.
 
 ### Bootstrap 6 Menus, Selected Buttons and Button Groups
-- **Menus**: the navbar theme menu is a split button menu (`.btn-group` with a cycle-theme primary button `#themeCycleBtn` and a `.menu-toggle-split` toggle `#themeDropdown`); States and Tax Year menus are `<button data-bs-toggle="menu">` toggles instead of `nav-link` anchors. `Navbar` gained `cycleTheme()`.
+- **Menus**: the navbar theme menu is a split button menu (`.btn-group` with a cycle-theme primary button `#themeCycleBtn` and a `.menu-toggle-split` toggle `#themeDropdown`); the Tax Year menu (`#year-selector-dropdown`) is a split button menu too, whose main button `#yearMainBtn` shows the year label and deliberately does nothing while the `.menu-toggle-split` toggle `#yearDropdownBtn` opens the menu; the States menu is a `<button data-bs-toggle="menu">` toggle instead of a `nav-link` anchor. `Navbar` gained `cycleTheme()`.
 - **Selected state**: Bootswatch Brite elevates `.btn-outline` only on `:hover` and ignores a checked `.btn-check` (its unlayered rule overrides Bootstrap's layered `:has(input:checked)` background). `index.html` now applies the same elevation and the v6 active colors to `.btn-outline.btn-check:has(input:checked)`, `.active`, `[aria-pressed="true"]` and `.show`.
 - **Button groups**: removed the `margin: 2px` on `.income-controls` buttons, so Step by is flush.
 - **Lint**: `no-undef` is off for `.ts` files (TypeScript checks globals; fixes `BootstrapCombobox`).

@@ -165,6 +165,18 @@
     
     <!-- Custom styles for enhanced responsive design -->
     <style>
+        /* Break the chart section out of the centered .container so it spans the full width of #app */
+        #app {
+            container-type: inline-size;
+        }
+
+        .chart-section-full {
+            width: 100cqw;
+            margin-left: calc(50% - 50cqw);
+            padding-left: 0.75rem;
+            padding-right: 0.75rem;
+        }
+
         /* Chart container with responsive height */
         .chart-container {
             position: relative;

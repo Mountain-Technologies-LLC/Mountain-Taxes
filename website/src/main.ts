@@ -169,8 +169,8 @@ class MountainTaxesApp {
                     </div>
                 </section>
                 
-                <section class="row mb-4" aria-labelledby="chart-heading">
-                    <div class="col-12">
+                <section class="chart-section-full mb-4" aria-labelledby="chart-heading">
+                    <div>
                         <div class="card">
                             <div class="card-header bg-primary d-flex justify-content-between align-items-center">
                                 <h2 id="chart-heading" class="card-title mb-0 h5">

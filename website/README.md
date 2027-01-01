@@ -256,6 +256,10 @@ The application features advanced income range controls that allow users to cust
 - **Responsive Design**: Controls adapt to different screen sizes
 - **Accessibility**: Full keyboard navigation and screen reader support
 
+## Chart Layout
+
+The Tax Comparison Chart section (`aria-labelledby="chart-heading"`) breaks out of the centered Bootstrap `.container` and spans the full width of `#app`. `#app` is an inline-size container and the section uses the `.chart-section-full` class (`width: 100cqw`), defined in `index.html`.
+
 ## Filer Details Component
 
 The application includes a dedicated Filer Details component positioned above the Tax Comparison Chart that allows users to select their filing type:

@@ -44,7 +44,7 @@ export class HtmlLegend {
     private render(): void {
         const titleHtml = this.config.showTitle ? `
             <div class="legend-title">
-                <h6 class="mb-2">${this.config.titleText}</h6>
+                <h6 class="mb-3">${this.config.titleText}</h6>
             </div>
         ` : '';
 
@@ -97,8 +97,8 @@ export class HtmlLegend {
 
             const legendHtml = legendItems.map(item => {
                 // Determine Bootstrap button classes based on selection state
-                // Unselected states use btn-secondary, selected states use btn-outline-secondary
-                const buttonClass = !item.isSelected ? 'btn btn-secondary' : 'btn btn-outline-secondary';
+                // Unselected states use a solid secondary button, selected states an outline secondary button
+                const buttonClass = !item.isSelected ? 'btn-solid theme-secondary' : 'btn-outline theme-secondary';
                 const hiddenClass = item.hidden ? 'legend-item-hidden' : '';
                 
                 // Create highlighted background color (lighter version of the main color)
@@ -115,7 +115,7 @@ export class HtmlLegend {
                         <div class="legend-color-box" 
                              style="background-color: ${item.color}; ${!item.isSelected ? 'opacity: 0.3;' : (item.hidden ? 'opacity: 0.5;' : '')}">
                         </div>
-                        <span class="legend-label ${!item.isSelected ? 'text-muted' : (item.hidden ? 'text-muted' : '')}">${item.label}</span>
+                        <span class="legend-label ${!item.isSelected ? 'fg-2' : (item.hidden ? 'fg-2' : '')}">${item.label}</span>
                     </button>
                 `;
             }).join('');
@@ -125,7 +125,7 @@ export class HtmlLegend {
         } catch (error) {
             console.warn('Failed to generate legend items:', error);
             this.legendContainer.innerHTML = `
-                <div class="no-states-message text-muted">
+                <div class="no-states-message fg-2">
                     <small>Legend temporarily unavailable.</small>
                 </div>
             `;

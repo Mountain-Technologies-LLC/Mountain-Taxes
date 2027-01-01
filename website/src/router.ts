@@ -188,18 +188,22 @@ export class StateDetailView {
     private renderStateDetail(container: HTMLElement, state: State, stateName: string): void {
         // Generate year list items for popover
         const yearListItems = SUPPORTED_TAX_YEARS.map(year => 
-            `<li class="py-2"><a href="#" class="year-link" data-year="${year}">${year}</a></li>`
+            `<li class="py-5"><a href="#" class="year-link" data-year="${year}">${year}</a></li>`
         ).join('');
 
         container.innerHTML = `
             <div class="row">
                 <div class="col-12">
                     <nav aria-label="breadcrumb">
-                        <ol class="breadcrumb">
+                        <ol class="breadcrumb mb-5">
                             <li class="breadcrumb-item">
-                                <a href="#/" class="router-link">Home</a>
+                                <a href="#/" class="breadcrumb-link router-link">Home</a>
                             </li>
-                            <li class="breadcrumb-item active" aria-current="page">${state.name}</li>
+                            <li class="breadcrumb-divider"></li>
+                            <li class="breadcrumb-item" aria-current="page">
+                                <span class="breadcrumb-link active">${state.name}</span>
+                            </li>
+                            <li class="breadcrumb-divider"></li>
                             <li class="breadcrumb-item">
                                 <div
                                    id="yearSelectorLink" 
@@ -222,12 +226,12 @@ export class StateDetailView {
 
             <div class="row">
                 <div class="col-12">
-                    <h1 class="mb-4">${state.name} Tax Information (${this.currentYear})</h1>
-                    <p class="lead">Complete tax bracket and deduction information for ${state.name}</p>
+                    <h1 class="mb-7">${state.name} Tax Information (${this.currentYear})</h1>
+                    <p class="fs-lg fw-light">Complete tax bracket and deduction information for ${state.name}</p>
                 </div>
             </div>
 
-            <div class="row mb-4">
+            <div class="row mb-7">
                 <div class="col-12">
                     <div class="card">
                         <div class="card-header">
@@ -235,10 +239,10 @@ export class StateDetailView {
                         </div>
                         <div class="card-body">
                             <div class="row">
-                                <div class="col-md-6">
+                                <div class="md:col-6">
                                     <strong>State:</strong> ${state.name}
                                 </div>
-                                <div class="col-md-6">
+                                <div class="md:col-6">
                                     <strong>Dependent Deduction:</strong> $${state.dependentDeduction.toLocaleString()}
                                 </div>
                             </div>
@@ -249,10 +253,10 @@ export class StateDetailView {
 
             ${this.renderFilingTypes(state)}
 
-            <div class="row m-4">
+            <div class="row m-7">
                 <div class="col-12">
-                    <a href="#/" class="btn btn-primary router-link">
-                        <i class="bi bi-arrow-left"></i> Back to Chart
+                    <a href="#/" class="btn-solid theme-primary router-link">
+                        <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Chart
                     </a>
                 </div>
             </div>
@@ -301,18 +305,18 @@ export class StateDetailView {
      */
     private renderFilingTypes(state: State): string {
         return state.filingType.map(filing => `
-            <div class="row mb-4">
+            <div class="row mb-7">
                 <div class="col-12">
                     <div class="card">
                         <div class="card-header">
                             <h5 class="card-title mb-0">${filing.type} Filing</h5>
                         </div>
                         <div class="card-body">
-                            <div class="row mb-3">
-                                <div class="col-md-6">
+                            <div class="row mb-5">
+                                <div class="md:col-6">
                                     <strong>Standard Deduction:</strong> $${filing.standardDeduction.toLocaleString()}
                                 </div>
-                                <div class="col-md-6">
+                                <div class="md:col-6">
                                     <strong>Personal Exemption:</strong> $${filing.personalExemption.toLocaleString()}
                                 </div>
                             </div>
@@ -331,7 +335,7 @@ export class StateDetailView {
      */
     private renderTaxBrackets(brackets: Array<{bracket: number, rate: number}>): string {
         if (brackets.length === 0) {
-            return '<p class="text-muted">No state income tax</p>';
+            return '<p class="fg-2">No state income tax</p>';
         }
 
         const tableRows = brackets.map((bracket, index) => {
@@ -372,11 +376,14 @@ export class StateDetailView {
             <div class="row">
                 <div class="col-12">
                     <nav aria-label="breadcrumb">
-                        <ol class="breadcrumb">
+                        <ol class="breadcrumb mb-5">
                             <li class="breadcrumb-item">
-                                <a href="#/" class="router-link">Home</a>
+                                <a href="#/" class="breadcrumb-link router-link">Home</a>
                             </li>
-                            <li class="breadcrumb-item active" aria-current="page">State Not Found</li>
+                            <li class="breadcrumb-divider"></li>
+                            <li class="breadcrumb-item" aria-current="page">
+                                <span class="breadcrumb-link active">State Not Found</span>
+                            </li>
                         </ol>
                     </nav>
                 </div>
@@ -384,13 +391,15 @@ export class StateDetailView {
 
             <div class="row">
                 <div class="col-12">
-                    <div class="alert alert-warning" role="alert">
+                    <div class="alert theme-warning" role="alert">
+                        <div>
                         <h4 class="alert-heading">State Not Found</h4>
                         <p>The state "${stateName}" was not found in our database.</p>
                         <hr>
                         <p class="mb-0">
-                            <a href="#/" class="btn btn-primary router-link">Return to Home</a>
+                            <a href="#/" class="btn-solid theme-primary router-link">Return to Home</a>
                         </p>
+                        </div>
                     </div>
                 </div>
             </div>

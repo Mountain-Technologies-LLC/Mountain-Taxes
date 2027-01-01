@@ -40,15 +40,15 @@ export class StateSelector {
                 <div class="row mb-1">
                     <div class="col-12">
                         <h5>Select States to Compare</h5>
-                        <p class="text-muted">Use the bulk operations below to select states for comparison.</p>
+                        <p class="fg-2">Use the bulk operations below to select states for comparison.</p>
                     </div>
                 </div>
                 
                 <div class="row">
                     <div class="col-12">
                         <div class="bulk-controls">
-                            <button id="all-states-btn" class="btn btn-primary btn-sm me-2">All States</button>
-                            <button id="remove-all-btn" class="btn btn-secondary btn-sm">Remove All</button>
+                            <button id="all-states-btn" class="btn-solid theme-primary btn-sm me-3">All States</button>
+                            <button id="remove-all-btn" class="btn-solid theme-secondary btn-sm">Remove All</button>
                         </div>
                     </div>
                 </div>
@@ -170,12 +170,12 @@ export class StateSelector {
         // Update "All States" button
         if (this.allStatesButton) {
             if (allSelected) {
-                this.allStatesButton.classList.remove('btn-primary');
-                this.allStatesButton.classList.add('btn-success');
+                this.allStatesButton.classList.remove('theme-primary');
+                this.allStatesButton.classList.add('theme-success');
                 this.allStatesButton.textContent = 'All Selected';
             } else {
-                this.allStatesButton.classList.remove('btn-success');
-                this.allStatesButton.classList.add('btn-primary');
+                this.allStatesButton.classList.remove('theme-success');
+                this.allStatesButton.classList.add('theme-primary');
                 this.allStatesButton.textContent = 'All States';
             }
         }
@@ -184,11 +184,11 @@ export class StateSelector {
         if (this.removeAllButton) {
             this.removeAllButton.disabled = noneSelected;
             if (noneSelected) {
-                this.removeAllButton.classList.add('btn-outline-secondary');
-                this.removeAllButton.classList.remove('btn-outline-danger');
+                this.removeAllButton.classList.remove('btn-solid', 'theme-danger');
+                this.removeAllButton.classList.add('btn-outline', 'theme-secondary');
             } else {
-                this.removeAllButton.classList.remove('btn-outline-secondary');
-                this.removeAllButton.classList.add('btn-outline-danger');
+                this.removeAllButton.classList.remove('btn-solid', 'theme-secondary');
+                this.removeAllButton.classList.add('btn-outline', 'theme-danger');
             }
         }
     }

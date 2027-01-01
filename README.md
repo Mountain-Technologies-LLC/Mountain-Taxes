@@ -1,5 +1,5 @@
 # Mountain Taxes
-An interactive state income tax calculator built with TypeScript, Bootstrap v5.3, and Chart.js. Visualize and compare tax obligations across different states and income levels.
+An interactive state income tax calculator built with TypeScript, Bootstrap v6 (6.0.0-alpha.2), and Chart.js. Visualize and compare tax obligations across different states and income levels.
 
 ## ✨ Features
 
@@ -8,7 +8,7 @@ An interactive state income tax calculator built with TypeScript, Bootstrap v5.3
 - **Custom HTML Legend**: Accessible legend positioned at bottom-start for better user experience
 - **States Navigation Dropdown**: Easy access to individual state tax information via responsive navbar
 - **Theme Mode Switching**: Light, Dark, and Auto themes with Bootstrap Color Mode support
-- **Responsive Design**: Bootstrap 5.3 with Bootswatch Brite theme for all device sizes
+- **Responsive Design**: Bootstrap 6 (6.0.0-alpha.2) with Bootswatch Brite theme for all device sizes
 - **Mobile-Optimized Navigation**: Collapsible hamburger menu with touch-friendly state selection
 - **SEO Optimized**: Comprehensive meta tags, structured data, and accessibility features
 - **PWA Ready**: Progressive Web App capabilities with manifest and offline support
@@ -114,11 +114,11 @@ Run tests: `npm run test`
 
 
 # Initial Prompt
-I want to create a taxes website called Mountain Taxes. I want the website to be a Bootstrap v5.3 web app. I want the web app to be placed in the ./website folder. I want to only write TypeScript. JavaScript will not be allowed.
+I want to create a taxes website called Mountain Taxes. I want the website to be a Bootstrap v6 (6.0.0-alpha.2) web app. I want the web app to be placed in the ./website folder. I want to only write TypeScript. JavaScript will not be allowed.
 
 In the ./infrastructure folder, I have copied .NET cdk code to deploy a website to a s3 bucket, with distributions and routing. I will be deploying to http://taxes.anthonyjamespearson.com. I am using NPM to locally run builds. Please do implement fixes and optimizations to existing cdk code.
 
-I want the Bootstrap v5.3 web app to be made to create a Taxes app. I will help people see how much taxes one will pay as their earned income increases. I want to use Bootswatch's Brite theme. I want data to be used form https://taxfoundation.org/data/all/state/state-income-tax-rates/. Data is also in .kiro/steering/2025-State-Individual-Income-Tax-Rates-and-Brackets-2025.xlsx.
+I want the Bootstrap v6 (6.0.0-alpha.2) web app to be made to create a Taxes app. I will help people see how much taxes one will pay as their earned income increases. I want to use Bootswatch's Brite theme. I want data to be used form https://taxfoundation.org/data/all/state/state-income-tax-rates/. Data is also in .kiro/steering/2025-State-Individual-Income-Tax-Rates-and-Brackets-2025.xlsx.
 
 Each state should have a data model like below:
 

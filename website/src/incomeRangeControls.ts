@@ -38,34 +38,34 @@ export class IncomeRangeControls {
     private render(): void {
         this.container.innerHTML = `
             <div class="income-controls">
-                <div class="row mb-3">
+                <div class="row mb-5">
                     <div class="col-12">
-                        <h6 class="mb-3">Income Range Controls</h6>
+                        <h6 class="mb-5">Income Range Controls</h6>
                         
                         <!-- Step By Controls -->
-                        <div class="row g-3 align-items-center mb-3">
+                        <div class="row g-5 align-items-center mb-5">
                             <div class="col-auto">
                                 <label class="col-form-label">Step by</label>
                             </div>
                             <div class="col-auto">
                                 <div class="btn-group" role="group" aria-label="Step size selection">
-                                    <input type="radio" class="btn-check" name="step-size" id="step-1k" value="1000">
-                                    <label class="btn btn-outline-primary btn-sm" for="step-1k">1k</label>
+                                    <label class="btn-check btn-outline theme-primary btn-sm">
+                                        <input type="radio" name="step-size" id="step-1k" value="1000">1k</label>
                                     
-                                    <input type="radio" class="btn-check" name="step-size" id="step-10k" value="10000" checked>
-                                    <label class="btn btn-outline-primary btn-sm" for="step-10k">10k</label>
+                                    <label class="btn-check btn-outline theme-primary btn-sm">
+                                        <input type="radio" name="step-size" id="step-10k" value="10000" checked>10k</label>
                                     
-                                    <input type="radio" class="btn-check" name="step-size" id="step-100k" value="100000">
-                                    <label class="btn btn-outline-primary btn-sm" for="step-100k">100k</label>
+                                    <label class="btn-check btn-outline theme-primary btn-sm">
+                                        <input type="radio" name="step-size" id="step-100k" value="100000">100k</label>
                                     
-                                    <input type="radio" class="btn-check" name="step-size" id="step-1m" value="1000000">
-                                    <label class="btn btn-outline-primary btn-sm" for="step-1m">1m</label>
+                                    <label class="btn-check btn-outline theme-primary btn-sm">
+                                        <input type="radio" name="step-size" id="step-1m" value="1000000">1m</label>
                                     
-                                    <input type="radio" class="btn-check" name="step-size" id="step-10m" value="10000000">
-                                    <label class="btn btn-outline-primary btn-sm" for="step-10m">10m</label>
+                                    <label class="btn-check btn-outline theme-primary btn-sm">
+                                        <input type="radio" name="step-size" id="step-10m" value="10000000">10m</label>
                                     
-                                    <input type="radio" class="btn-check" name="step-size" id="step-100m" value="100000000">
-                                    <label class="btn btn-outline-primary btn-sm" for="step-100m">100m</label>
+                                    <label class="btn-check btn-outline theme-primary btn-sm">
+                                        <input type="radio" name="step-size" id="step-100m" value="100000000">100m</label>
                                 </div>
                             </div>
                             <div class="col-auto">
@@ -77,7 +77,7 @@ export class IncomeRangeControls {
                         </div>
                         
                         <!-- Base Income Controls -->
-                        <div class="row g-3 align-items-center mb-1">
+                        <div class="row g-5 align-items-center mb-1">
                             <div class="col-auto">
                                 <label for="base-income" class="col-form-label">Start Base Income at</label>
                             </div>
@@ -87,7 +87,7 @@ export class IncomeRangeControls {
                         </div>
                         
                         <!-- Range Information -->
-                        <small class="text-muted" id="range-info">
+                        <small class="fg-2" id="range-info">
                             Current range: ${this.formatCurrency(this.config.baseIncome)} - ${this.formatCurrency(this.calculateMaxIncome())}
                         </small>
                     </div>
@@ -198,7 +198,7 @@ export class IncomeRangeControls {
     private showError(message: string): void {
         // Create a temporary alert
         const alert = document.createElement('div');
-        alert.className = 'alert alert-danger alert-dismissible fade show mt-2';
+        alert.className = 'alert theme-danger mt-3';
         alert.innerHTML = `
             ${message}
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>

@@ -52,7 +52,7 @@ describe('ToastService', () => {
         it('should create toast container on initialization', () => {
             expect(mockContainer).toBeTruthy();
             expect(mockContainer.id).toBe('toast-container');
-            expect(mockContainer.className).toBe('toast-container position-fixed end-0 p-3');
+            expect(mockContainer.className).toBe('toast-container position-fixed end-0 p-5');
             expect(mockContainer.style.top).toBe('70px');
             expect(mockContainer.style.zIndex).toBe('1055');
         });
@@ -78,7 +78,7 @@ describe('ToastService', () => {
             const toastElement = mockContainer.firstElementChild as HTMLElement;
             expect(toastElement.id).toBe(toastId);
             expect(toastElement.className).toContain('toast');
-            expect(toastElement.className).toContain('text-bg-info');
+            expect(toastElement.className).toContain('theme-info');
             expect(toastElement.innerHTML).toContain('Test message');
             expect(toastElement.innerHTML).toContain('fa-info-circle');
             
@@ -101,7 +101,7 @@ describe('ToastService', () => {
             const toastId = toastService.showToast(options);
             
             const toastElement = document.getElementById(toastId)!;
-            expect(toastElement.className).toContain('text-bg-success');
+            expect(toastElement.className).toContain('theme-success');
             expect(toastElement.innerHTML).toContain('Custom message');
             expect(toastElement.innerHTML).toContain('fa-custom-icon');
             expect(toastElement.innerHTML).not.toContain('btn-close');
@@ -127,44 +127,44 @@ describe('ToastService', () => {
     });
 
     describe('Toast Types', () => {
+        it('should not use Bootstrap 5 classes removed in Bootstrap 6', () => {
+            const toastId = toastService.showInfo('Info message');
+
+            const toastElement = document.getElementById(toastId)!;
+            expect(toastElement.className).not.toContain('text-bg-');
+            expect(toastElement.innerHTML).not.toContain('btn-close-white');
+        });
+
         it('should show info toast with correct styling', () => {
             const toastId = toastService.showInfo('Info message');
             
             const toastElement = document.getElementById(toastId)!;
-            expect(toastElement.className).toContain('text-bg-info');
+            expect(toastElement.className).toContain('theme-info');
             expect(toastElement.innerHTML).toContain('fa-info-circle');
-            expect(toastElement.innerHTML).toContain('text-white');
-            expect(toastElement.innerHTML).toContain('btn-close-white');
         });
 
         it('should show success toast with correct styling', () => {
             const toastId = toastService.showSuccess('Success message');
             
             const toastElement = document.getElementById(toastId)!;
-            expect(toastElement.className).toContain('text-bg-success');
+            expect(toastElement.className).toContain('theme-success');
             expect(toastElement.innerHTML).toContain('fa-check-circle');
-            expect(toastElement.innerHTML).toContain('text-white');
-            expect(toastElement.innerHTML).toContain('btn-close-white');
         });
 
         it('should show warning toast with correct styling', () => {
             const toastId = toastService.showWarning('Warning message');
             
             const toastElement = document.getElementById(toastId)!;
-            expect(toastElement.className).toContain('text-bg-warning');
+            expect(toastElement.className).toContain('theme-warning');
             expect(toastElement.innerHTML).toContain('fa-exclamation-triangle');
-            expect(toastElement.innerHTML).toContain('text-dark');
-            expect(toastElement.innerHTML).not.toContain('btn-close-white');
         });
 
         it('should show error toast with correct styling', () => {
             const toastId = toastService.showError('Error message');
             
             const toastElement = document.getElementById(toastId)!;
-            expect(toastElement.className).toContain('text-bg-danger');
+            expect(toastElement.className).toContain('theme-danger');
             expect(toastElement.innerHTML).toContain('fa-exclamation-circle');
-            expect(toastElement.innerHTML).toContain('text-white');
-            expect(toastElement.innerHTML).toContain('btn-close-white');
         });
 
         it('should show location toast with custom icon', () => {
@@ -275,12 +275,17 @@ describe('ToastService', () => {
 
     describe('Error Handling', () => {
         it('should handle missing Bootstrap gracefully', () => {
-            // Remove Bootstrap mock
-            delete (window as any).bootstrap;
-            
-            expect(() => {
-                toastService.showInfo('Test message');
-            }).not.toThrow();
+            // Remove Bootstrap mock (restored afterwards)
+            const original = (window as any).bootstrap;
+            (window as any).bootstrap = undefined;
+
+            try {
+                expect(() => {
+                    toastService.showInfo('Test message');
+                }).not.toThrow();
+            } finally {
+                (window as any).bootstrap = original;
+            }
         });
 
         it('should recreate container if missing', () => {

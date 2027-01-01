@@ -420,7 +420,7 @@ export class UserFeedback {
         }
 
         const messageElement = document.createElement('div');
-        messageElement.className = `alert alert-${this.getSeverityClass(severity)} alert-dismissible fade show`;
+        messageElement.className = `alert theme-${this.getSeverityClass(severity)}`;
         messageElement.style.cssText = `
             margin-bottom: 10px;
             animation: slideIn 0.3s ease-out;
@@ -558,7 +558,7 @@ export class GracefulDegradation {
         if (!container) return;
 
         container.innerHTML = `
-            <div class="alert alert-warning">
+            <div class="alert theme-warning">
                 <h5>Chart Unavailable</h5>
                 <p>Chart visualization is not available. Here's a summary of the data:</p>
                 <pre>${JSON.stringify(data, null, 2)}</pre>
@@ -575,9 +575,9 @@ export class GracefulDegradation {
             const style = document.createElement('style');
             style.textContent = `
                 .alert { padding: 15px; margin-bottom: 20px; border: 1px solid transparent; border-radius: 4px; }
-                .alert-info { color: #31708f; background-color: #d9edf7; border-color: #bce8f1; }
-                .alert-warning { color: #8a6d3b; background-color: #fcf8e3; border-color: #faebcc; }
-                .alert-danger { color: #a94442; background-color: #f2dede; border-color: #ebccd1; }
+                .alert.theme-info { color: #31708f; background-color: #d9edf7; border-color: #bce8f1; }
+                .alert.theme-warning { color: #8a6d3b; background-color: #fcf8e3; border-color: #faebcc; }
+                .alert.theme-danger { color: #a94442; background-color: #f2dede; border-color: #ebccd1; }
                 .btn { display: inline-block; padding: 6px 12px; margin-bottom: 0; font-size: 14px; }
                 .btn-close { float: right; font-size: 21px; font-weight: bold; line-height: 1; color: #000; opacity: 0.2; }
             `;

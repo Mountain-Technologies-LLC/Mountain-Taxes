@@ -8,7 +8,7 @@ This implementation plan converts the Mountain Taxes design into a series of inc
 
 - [x] 1. Set up project structure and dependencies
   - Initialize TypeScript project in ./website folder with proper tsconfig.json
-  - Install and configure npm dependencies: Bootstrap 5.3, Chart.js, fast-check, Jest, @testing-library/dom
+  - Install and configure npm dependencies: Bootstrap 6 (6.0.0-alpha.2), Chart.js, fast-check, Jest, @testing-library/dom
   - Set up build scripts for TypeScript compilation and bundling
   - Configure Bootswatch Brite theme integration
   - _Requirements: 5.1, 5.2, 5.3_

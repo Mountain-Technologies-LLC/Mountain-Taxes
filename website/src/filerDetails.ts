@@ -54,22 +54,22 @@ export class FilerDetails {
             <div class="card">
                 <div class="card-header bg-primary">
                     <h5 class="card-title mb-0">
-                        <i class="fas fa-user me-2" aria-hidden="true"></i>
+                        <i class="fas fa-user me-3" aria-hidden="true"></i>
                         Filer Details
                     </h5>
                 </div>
-                <div class="card-body py-2">
+                <div class="card-body py-3">
                     <div class="d-flex align-items-center">
-                        <label class="form-label me-3 mb-0 fw-bold text-nowrap">Filing Type</label>
+                        <label class="form-label me-5 mb-0 fw-bold text-nowrap">Filing Type</label>
                         <div class="btn-group btn-group-sm" role="group" aria-label="Filing Type Selection">
-                            <input type="radio" class="btn-check" name="filingType" id="filing-single" value="${FilingTypeName.Single}" ${this.currentFilingType === FilingTypeName.Single ? 'checked' : ''}>
-                            <label class="btn btn-outline-primary" for="filing-single">
+                            <label class="btn-check btn-outline theme-primary">
+                                <input type="radio" name="filingType" id="filing-single" value="${FilingTypeName.Single}" ${this.currentFilingType === FilingTypeName.Single ? 'checked' : ''}>
                                 <i class="fas fa-user me-1" aria-hidden="true"></i>
                                 Single
                             </label>
                             
-                            <input type="radio" class="btn-check" name="filingType" id="filing-married" value="${FilingTypeName.Married}" ${this.currentFilingType === FilingTypeName.Married ? 'checked' : ''}>
-                            <label class="btn btn-outline-primary" for="filing-married">
+                            <label class="btn-check btn-outline theme-primary">
+                                <input type="radio" name="filingType" id="filing-married" value="${FilingTypeName.Married}" ${this.currentFilingType === FilingTypeName.Married ? 'checked' : ''}>
                                 <i class="fas fa-users me-1" aria-hidden="true"></i>
                                 Married
                             </label>

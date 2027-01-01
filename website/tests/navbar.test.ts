@@ -43,53 +43,48 @@ Object.defineProperty(window, 'matchMedia', {
 // Setup DOM elements for testing
 function setupDOM(): void {
     document.body.innerHTML = `
-        <nav class="navbar navbar-expand-lg bg-primary">
+        <nav class="navbar lg:navbar-expand bg-primary">
             <div class="container">
                 <a class="navbar-brand router-link" href="#/">Mountain Taxes</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarNav">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="themeDropdown" role="button">
+                <dialog class="drawer drawer-end" id="navbarNav">
+                    <div class="drawer-body">
+                    <ul class="navbar-nav lg:ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" id="themeDropdown" role="button" data-bs-toggle="menu">
                                 <i id="theme-icon" class="fas fa-circle-half-stroke me-1"></i>
                                 <span id="theme-label">Auto</span>
                             </a>
-                            <ul class="dropdown-menu dropdown-menu-end">
-                                <li><h6 class="dropdown-item fw-bold">Theme</h6></li>
-                                <li><hr class="dropdown-divider"></li>
-                                <li>
-                                    <a class="dropdown-item theme-option" href="#" data-theme="light">
-                                        <i class="fas fa-sun me-2"></i>
-                                        Light
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item theme-option" href="#" data-theme="dark">
-                                        <i class="fas fa-moon me-2"></i>
-                                        Dark
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item theme-option" href="#" data-theme="auto">
-                                        <i class="fas fa-circle-half-stroke me-2"></i>
-                                        Auto
-                                    </a>
-                                </li>
-                            </ul>
+                            <div class="menu">
+                                <span class="menu-header">Theme</span>
+                                <hr class="menu-divider">
+                                <a class="menu-item theme-option" href="#" data-theme="light">
+                                    <i class="fas fa-sun me-3"></i>
+                                    Light
+                                </a>
+                                <a class="menu-item theme-option" href="#" data-theme="dark">
+                                    <i class="fas fa-moon me-3"></i>
+                                    Dark
+                                </a>
+                                <a class="menu-item theme-option" href="#" data-theme="auto">
+                                    <i class="fas fa-circle-half-stroke me-3"></i>
+                                    Auto
+                                </a>
+                            </div>
                         </li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="statesDropdown" role="button">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" id="statesDropdown" role="button" data-bs-toggle="menu">
                                 States
                             </a>
-                            <ul class="dropdown-menu dropdown-menu-end states-dropdown-menu">
-                                <li><h6 class="dropdown-item fw-bold">Select a State</h6></li>
-                                <li><hr class="dropdown-divider"></li>
+                            <div class="menu states-dropdown-menu">
+                                <span class="menu-header">Select a State</span>
+                                <hr class="menu-divider">
                                 <div id="states-dropdown-content">
                                     <!-- States will be populated here -->
                                 </div>
-                            </ul>
+                            </div>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="https://taxes.anthonyjamespearson.com" target="_blank" rel="noopener noreferrer" title="Visit Mountain Technologies LLC">
@@ -97,7 +92,8 @@ function setupDOM(): void {
                             </a>
                         </li>
                     </ul>
-                </div>
+                    </div>
+                </dialog>
             </div>
         </nav>
     `;
@@ -154,13 +150,13 @@ describe('Navbar Component', () => {
             const container = document.getElementById('states-dropdown-content');
             expect(container).toBeTruthy();
             
-            const dropdownItems = container?.querySelectorAll('.dropdown-item');
+            const dropdownItems = container?.querySelectorAll('.menu-item');
             expect(dropdownItems?.length).toBe(STATE_TAX_DATA.length);
         });
 
         test('should sort states alphabetically', () => {
             const container = document.getElementById('states-dropdown-content');
-            const dropdownItems = container?.querySelectorAll('.dropdown-item');
+            const dropdownItems = container?.querySelectorAll('.menu-item');
             
             if (dropdownItems && dropdownItems.length > 1) {
                 const firstStateName = dropdownItems[0].getAttribute('data-state-name');
@@ -177,7 +173,7 @@ describe('Navbar Component', () => {
 
         test('should include state names as data attributes', () => {
             const container = document.getElementById('states-dropdown-content');
-            const dropdownItems = container?.querySelectorAll('.dropdown-item');
+            const dropdownItems = container?.querySelectorAll('.menu-item');
             
             dropdownItems?.forEach(item => {
                 const stateName = item.getAttribute('data-state-name');
@@ -188,7 +184,7 @@ describe('Navbar Component', () => {
 
         test('should mark states without income tax', () => {
             const container = document.getElementById('states-dropdown-content');
-            const dropdownItems = container?.querySelectorAll('.dropdown-item');
+            const dropdownItems = container?.querySelectorAll('.menu-item');
             
             // Find a state without income tax (like Alaska, Florida, etc.)
             const noTaxStates = STATE_TAX_DATA.filter(state => 
@@ -212,7 +208,7 @@ describe('Navbar Component', () => {
         test('should create proper URL slugs from state names', () => {
             // Test the private method through public behavior
             const container = document.getElementById('states-dropdown-content');
-            const newYorkItem = Array.from(container?.querySelectorAll('.dropdown-item') || [])
+            const newYorkItem = Array.from(container?.querySelectorAll('.menu-item') || [])
                 .find(item => item.getAttribute('data-state-name') === 'New York');
             
             expect(newYorkItem?.getAttribute('href')).toBe('#/state/new-york');
@@ -220,7 +216,7 @@ describe('Navbar Component', () => {
 
         test('should handle single-word state names', () => {
             const container = document.getElementById('states-dropdown-content');
-            const californiaItem = Array.from(container?.querySelectorAll('.dropdown-item') || [])
+            const californiaItem = Array.from(container?.querySelectorAll('.menu-item') || [])
                 .find(item => item.getAttribute('data-state-name') === 'California');
             
             expect(californiaItem?.getAttribute('href')).toBe('#/state/california');
@@ -230,7 +226,7 @@ describe('Navbar Component', () => {
     describe('Event Handling', () => {
         test('should handle dropdown item clicks', () => {
             const container = document.getElementById('states-dropdown-content');
-            const firstItem = container?.querySelector('.dropdown-item') as HTMLElement;
+            const firstItem = container?.querySelector('.menu-item') as HTMLElement;
             
             if (firstItem) {
                 const clickEvent = new MouseEvent('click', { bubbles: true });
@@ -244,7 +240,7 @@ describe('Navbar Component', () => {
 
         test('should prevent default behavior on dropdown item clicks', () => {
             const container = document.getElementById('states-dropdown-content');
-            const firstItem = container?.querySelector('.dropdown-item') as HTMLElement;
+            const firstItem = container?.querySelector('.menu-item') as HTMLElement;
             
             if (firstItem) {
                 const clickEvent = new MouseEvent('click', { bubbles: true });
@@ -360,7 +356,7 @@ describe('Navbar Component', () => {
 
         test('should include title attributes for better accessibility', () => {
             const container = document.getElementById('states-dropdown-content');
-            const dropdownItems = container?.querySelectorAll('.dropdown-item');
+            const dropdownItems = container?.querySelectorAll('.menu-item');
             
             dropdownItems?.forEach(item => {
                 const title = item.getAttribute('title');
@@ -455,7 +451,7 @@ describe('Navbar Component', () => {
 
         test('should close dropdown after theme selection', () => {
             const lightThemeOption = document.querySelector('[data-theme="light"]') as HTMLElement;
-            const themeDropdown = document.querySelector('#themeDropdown + .dropdown-menu') as HTMLElement;
+            const themeDropdown = document.querySelector('#themeDropdown + .menu') as HTMLElement;
             
             // Simulate open dropdown
             themeDropdown?.classList.add('show');
@@ -482,7 +478,7 @@ describe('Navbar Component', () => {
     describe('Multiple Dropdown Management', () => {
         test('should close both theme and states dropdowns', () => {
             const statesDropdown = document.querySelector('.states-dropdown-menu') as HTMLElement;
-            const themeDropdown = document.querySelector('#themeDropdown + .dropdown-menu') as HTMLElement;
+            const themeDropdown = document.querySelector('#themeDropdown + .menu') as HTMLElement;
             
             // Simulate both dropdowns open
             statesDropdown?.classList.add('show');
@@ -499,7 +495,7 @@ describe('Navbar Component', () => {
 
         test('should handle escape key for both dropdowns', () => {
             const statesDropdown = document.querySelector('.states-dropdown-menu') as HTMLElement;
-            const themeDropdown = document.querySelector('#themeDropdown + .dropdown-menu') as HTMLElement;
+            const themeDropdown = document.querySelector('#themeDropdown + .menu') as HTMLElement;
             
             // Simulate both dropdowns open
             statesDropdown?.classList.add('show');

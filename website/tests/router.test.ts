@@ -270,11 +270,11 @@ describe('StateDetailView Component', () => {
             // Check for back navigation button
             expect(container.innerHTML).toContain('Back to Chart');
             expect(container.innerHTML).toContain('href="#/"');
-            expect(container.innerHTML).toContain('btn btn-primary');
+            expect(container.innerHTML).toContain('btn-solid theme-primary');
             
             // Check for breadcrumb navigation
             expect(container.innerHTML).toContain('breadcrumb');
-            expect(container.innerHTML).toContain('<a href="#/" class="router-link">Home</a>');
+            expect(container.innerHTML).toContain('<a href="#/" class="breadcrumb-link router-link">Home</a>');
         });
 
         test('should handle state names with spaces correctly', () => {

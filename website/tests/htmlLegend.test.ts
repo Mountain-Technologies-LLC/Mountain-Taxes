@@ -119,9 +119,9 @@ describe('HtmlLegend', () => {
             const legendItems = container.querySelectorAll('.legend-item');
             expect(legendItems.length).toBeGreaterThan(0);
             
-            // All items should be unselected (using btn-secondary class)
+            // All items should be unselected (using btn-solid theme-secondary classes)
             legendItems.forEach(item => {
-                expect(item).toHaveClass('btn-secondary');
+                expect(item).toHaveClass('btn-solid', 'theme-secondary');
             });
         });
 
@@ -149,12 +149,12 @@ describe('HtmlLegend', () => {
             expect(californiaItem).toBeTruthy();
             expect(texasItem).toBeTruthy();
             
-            // California should be selected (btn-outline-secondary) and visible
-            expect(californiaItem).toHaveClass('btn-outline-secondary');
+            // California should be selected (btn-outline theme-secondary) and visible
+            expect(californiaItem).toHaveClass('btn-outline', 'theme-secondary');
             expect(californiaItem).not.toHaveClass('legend-item-hidden');
             
-            // Texas should be selected (btn-outline-secondary) but hidden
-            expect(texasItem).toHaveClass('btn-outline-secondary');
+            // Texas should be selected (btn-outline theme-secondary) but hidden
+            expect(texasItem).toHaveClass('btn-outline', 'theme-secondary');
             expect(texasItem).toHaveClass('legend-item-hidden');
         });
 
@@ -200,7 +200,7 @@ describe('HtmlLegend', () => {
             const californiaItem = container.querySelector('[data-state-name="California"]') as HTMLElement;
             
             expect(californiaItem).toBeTruthy();
-            expect(californiaItem).toHaveClass('btn-secondary');
+            expect(californiaItem).toHaveClass('btn-solid', 'theme-secondary');
             expect(californiaItem.getAttribute('data-dataset-index')).toBe('-1');
             
             // Click the item to add the state
@@ -222,7 +222,7 @@ describe('HtmlLegend', () => {
             const californiaItem = container.querySelector('[data-state-name="California"]') as HTMLElement;
             
             expect(californiaItem).toBeTruthy();
-            expect(californiaItem).toHaveClass('btn-secondary');
+            expect(californiaItem).toHaveClass('btn-solid', 'theme-secondary');
             expect(californiaItem.getAttribute('data-dataset-index')).toBe('-1');
             
             // Test Enter key
@@ -267,8 +267,8 @@ describe('HtmlLegend', () => {
             mockChart.getSelectedStates.mockReturnValue([]);
             htmlLegend.updateLegend();
             
-            // Find an unselected state (should have btn-secondary class)
-            const unselectedItem = container.querySelector('.btn-secondary') as HTMLElement;
+            // Find an unselected state (should have btn-solid theme-secondary classes)
+            const unselectedItem = container.querySelector('.btn-solid.theme-secondary') as HTMLElement;
             expect(unselectedItem).toBeTruthy();
             
             unselectedItem.click();

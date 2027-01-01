@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Mountain Taxes is a Bootstrap v5.3 web application that helps users visualize and compare state earned income tax obligations across different earned income levels. The application provides interactive charts and detailed state-by-state tax information to help users understand how their tax burden changes as their income increases.
+Mountain Taxes is a Bootstrap v6 (6.0.0-alpha.2) web application that helps users visualize and compare state earned income tax obligations across different earned income levels. The application provides interactive charts and detailed state-by-state tax information to help users understand how their tax burden changes as their income increases.
 
 ## Glossary
 
@@ -68,12 +68,12 @@ Mountain Taxes is a Bootstrap v5.3 web application that helps users visualize an
 
 ### Requirement 5
 
-**User Story:** As a developer, I want the application built with TypeScript and Bootstrap v5.3, so that the codebase is type-safe and follows modern web development practices.
+**User Story:** As a developer, I want the application built with TypeScript and Bootstrap v6 (6.0.0-alpha.2), so that the codebase is type-safe and follows modern web development practices.
 
 #### Acceptance Criteria
 
 1. WHEN code is written THEN the Mountain_Taxes_System SHALL use only TypeScript and prohibit JavaScript files
-2. WHEN the application renders THEN the system SHALL use Bootstrap v5.3 framework for responsive design
+2. WHEN the application renders THEN the system SHALL use Bootstrap v6 (6.0.0-alpha.2) framework for responsive design
 3. WHEN styling is applied THEN the system SHALL use Bootswatch's "Brite" theme for visual consistency
 4. WHEN the application builds THEN the system SHALL compile TypeScript without errors
 5. WHEN the application is deployed THEN the system SHALL serve from the ./website folder structure

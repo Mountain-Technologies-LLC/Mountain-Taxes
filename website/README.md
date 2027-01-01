@@ -108,7 +108,7 @@ website/
 │   ├── chartComponent.ts # Chart visualization
 │   ├── filerDetails.ts # Filing type selection component
 │   ├── incomeRangeControls.ts # Income range step controls
-│   ├── stateSelector.ts # Bulk state selection controls
+│   ├── stateSelector.ts # State combobox (chips) and bulk selection controls
 │   ├── locationService.ts # Location detection service
 │   ├── toastService.ts # Toast notification service
 │   ├── themeService.ts # Theme switching service
@@ -292,6 +292,10 @@ The application uses local copies of Bootstrap and Bootswatch assets for improve
 
 - **Bootstrap CSS**: `public/assets/css/bootstrap.min.css` (Bootswatch Brite theme)
 - **Bootstrap JS**: installed from npm and bundled by Vite (`src/bootstrapGlobal.ts`). Bootstrap 6 is ES-module only and no longer creates `window.bootstrap`, so that module re-creates the global used by `toastService.ts` and `router.ts`.
+
+### State Selection (combobox with chips)
+
+The State Selection card uses the Bootstrap 6 [combobox with multiple selections as chips](https://getbootstrap.com/docs/6.0/forms/combobox/#multiple-selections-as-chips) (`.combobox-control`, `data-bs-multiple="true"`, one `.menu-item` per state). Type to filter, pick states to add chips, and remove a chip to drop the state. The "All States" and "Remove All" buttons remain. `StateSelector` keeps its public API; the chips stay in sync with the chart in both directions (the chart supports several `onLegendUpdate` listeners, so legend toggles update the chips). Without Bootstrap JavaScript the component still works programmatically.
 
 ### Bootstrap 6 upgrade notes
 

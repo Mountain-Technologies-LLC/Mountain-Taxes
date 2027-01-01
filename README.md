@@ -8,6 +8,7 @@ An interactive state income tax calculator built with TypeScript, Bootstrap v6 (
 - **Custom HTML Legend**: Accessible legend positioned at bottom-start for better user experience
 - **States Navigation Dropdown**: Easy access to individual state tax information via responsive navbar
 - **Theme Mode Switching**: Light, Dark, and Auto themes with Bootstrap Color Mode support
+- **State Selection**: Type-to-filter combobox with selected states shown as removable chips, plus All/Remove All buttons
 - **Responsive Design**: Bootstrap 6 (6.0.0-alpha.2) with Bootswatch Brite theme for all device sizes
 - **Mobile-Optimized Navigation**: Collapsible hamburger menu with touch-friendly state selection
 - **SEO Optimized**: Comprehensive meta tags, structured data, and accessibility features

@@ -16,11 +16,25 @@ interface BootstrapComponentStatic<TOptions = Record<string, unknown>> {
     getInstance(element: Element): BootstrapComponent | null;
 }
 
+interface BootstrapCombobox {
+    getValues(): string[];
+    add(value: string): HTMLElement | null;
+    remove(value: string): boolean;
+    clear(): void;
+    dispose(): void;
+}
+
+interface BootstrapComboboxStatic {
+    getOrCreateInstance(element: Element, options?: Record<string, unknown>): BootstrapCombobox;
+    getInstance(element: Element): BootstrapCombobox | null;
+}
+
 interface Window {
     bootstrap?: {
         Toast: BootstrapComponentStatic<{ autohide?: boolean; delay?: number }>;
         Popover: BootstrapComponentStatic;
         Menu: BootstrapComponentStatic;
         Drawer: BootstrapComponentStatic;
+        Combobox?: BootstrapComboboxStatic;
     };
 }

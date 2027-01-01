@@ -12,7 +12,6 @@ import { Chart, registerables } from 'chart.js';
 import { TaxChart } from './chartComponent';
 import { StateSelector } from './stateSelector';
 import { IncomeRangeControls } from './incomeRangeControls';
-import { HtmlLegend } from './htmlLegend';
 import { FilerDetails } from './filerDetails';
 import { Router, StateDetailView } from './router';
 import { Navbar } from './navbar';
@@ -30,7 +29,6 @@ class MountainTaxesApp {
     private taxChart: TaxChart | null = null;
     private stateSelector: StateSelector | null = null;
     private incomeRangeControls: IncomeRangeControls | null = null;
-    private htmlLegend: HtmlLegend | null = null;
     private filerDetails: FilerDetails | null = null;
     private navbar: Navbar | null = null;
     private router: Router;
@@ -205,8 +203,8 @@ class MountainTaxesApp {
                                         The chart updates in real-time as you modify income ranges and state selections.
                                     </div>
                                 </div>
-                                <div id="chart-legend-container" role="region" aria-label="Chart legend">
-                                    <!-- HTML Legend will be rendered here -->
+                                <div id="chart-legend-container" role="region" aria-label="Chart legend and state selection">
+                                    <!-- State combobox (chips) legend will be rendered here -->
                                 </div>
                             </div>
                         </div>
@@ -230,21 +228,6 @@ class MountainTaxesApp {
                         </div>
                     </div>
                     
-                    <div class="col-12">
-                        <div class="card">
-                            <div class="card-header bg-primary">
-                                <h2 class="card-title mb-0 h5" id="state-selection-heading">
-                                    <i class="fas fa-map-marker-alt me-3" aria-hidden="true"></i>
-                                    State Selection
-                                </h2>
-                            </div>
-                            <div class="card-body">
-                                <div id="state-selector-container" role="region" aria-labelledby="state-selection-heading">
-                                    <!-- State selector will be rendered here -->
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                 </section>
 
                 <section class="row mb-7" aria-labelledby="data-source-heading">
@@ -287,14 +270,11 @@ class MountainTaxesApp {
             // Initialize the filer details
             this.filerDetails = new FilerDetails('filer-details-container', this.taxChart);
             
-            // Initialize the HTML legend
-            this.htmlLegend = new HtmlLegend('chart-legend-container', this.taxChart);
-            
             // Initialize the income range controls
             this.incomeRangeControls = new IncomeRangeControls('income-range-controls', this.taxChart);
             
-            // Initialize the state selector
-            this.stateSelector = new StateSelector('state-selector-container', this.taxChart);
+            // Initialize the state selector (the chart legend: combobox with state chips)
+            this.stateSelector = new StateSelector('chart-legend-container', this.taxChart);
             
             // Apply location-based default state selection
             await this.applyLocationBasedDefaults();
@@ -412,13 +392,6 @@ class MountainTaxesApp {
      */
     public getIncomeRangeControls(): IncomeRangeControls | null {
         return this.incomeRangeControls;
-    }
-
-    /**
-     * Get the HTML legend instance
-     */
-    public getHtmlLegend(): HtmlLegend | null {
-        return this.htmlLegend;
     }
 
     /**

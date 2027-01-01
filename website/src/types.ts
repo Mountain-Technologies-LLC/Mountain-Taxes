@@ -184,20 +184,6 @@ export interface LegendItem {
 }
 
 /**
- * Configuration for HTML legend component
- */
-export interface HtmlLegendConfig {
-    /** Container element ID where legend will be rendered */
-    containerId: string;
-    /** Position of the legend (bottom-start, bottom-center, etc.) */
-    position: 'bottom-start' | 'bottom-center' | 'bottom-end' | 'top-start' | 'top-center' | 'top-end';
-    /** Whether to show legend title */
-    showTitle: boolean;
-    /** Custom title text (defaults to "Selected States") */
-    titleText?: string;
-}
-
-/**
  * Represents grouped states by tax status for navbar functionality
  */
 export interface StatesByTaxStatus {

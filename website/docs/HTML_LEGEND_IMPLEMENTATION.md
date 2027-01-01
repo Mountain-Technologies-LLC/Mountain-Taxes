@@ -1,3 +1,5 @@
+> **Superseded:** `htmlLegend.ts` and its `.legend-items` markup were removed. The chart legend is now the Bootstrap 6 state combobox with color-coded chips, rendered by `website/src/stateSelector.ts` into `#chart-legend-container`. The text below is historical.
+
 # HTML Legend Implementation Summary
 
 ## Overview

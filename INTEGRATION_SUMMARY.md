@@ -533,8 +533,8 @@ Task 15 (Final Integration and Testing) has been successfully completed. The Mou
 - **Markup**: dropdowns to Menu, navbar collapse to Drawer, `btn-check` labels wrap their inputs, `theme-*` classes replace button/alert/badge/toast color classes, breadcrumbs use `breadcrumb-link`/`breadcrumb-divider`.
 - **Fix**: `ToastService` no longer throws when Bootstrap JavaScript is missing.
 
-### State Selection Combobox (Bootstrap 6 chips)
-- **Change**: The State Selection card now uses the Bootstrap 6 combobox with multiple selections as chips (type to filter, pick states, remove chips), keeping the "All States" and "Remove All" buttons.
+### Chart Legend is the State Combobox (Bootstrap 6 chips)
+- **Change**: The separate State Selection card was removed. The chart legend (`#chart-legend-container`, under the Tax Comparison Chart) is now the combobox, rendered by `StateSelector`; `HtmlLegend` (`htmlLegend.ts`, its tests and `.legend-items` CSS) was deleted. Chips carry the dataset color (`--state-color`) and removing one removes the dataset (same as clicking a selected legend item before). It uses the Bootstrap 6 combobox with multiple selections as chips (type to filter, pick states, remove chips), keeping the "All States" and "Remove All" buttons.
 - **Sync**: `StateSelector` keeps its public API. It listens to `change.bs.combobox` and updates the chart; it also registers an `onLegendUpdate` listener (the chart now supports multiple listeners) so legend toggles update the chips.
 - **Accessibility**: visible `<label>`, `aria-label` on the option menu, Bootstrap's keyboard handling and named chip remove buttons.
 - **Testing**: `tests/stateSelectorCombobox.test.ts` covers rendering, pick/remove, bulk buttons, legend sync and the no-Bootstrap fallback using a fake Combobox.

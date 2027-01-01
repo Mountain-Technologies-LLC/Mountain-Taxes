@@ -1,10 +1,13 @@
 /**
  * Mountain Taxes - State Selection Component
  * 
- * This component manages the state selection interface: a Bootstrap 6 combobox
- * with multiple selections shown as chips (type to filter, pick states, remove
- * chips) plus the bulk operations (All states, Remove all). The selection is kept
- * in sync both ways with the tax chart, so legend toggles update the chips.
+ * This component is the chart legend: a Bootstrap 6 combobox with multiple
+ * selections shown as chips (type to filter, pick states, remove chips) plus the
+ * bulk operations (All States, Remove All). It renders inside the chart card's
+ * legend container. Each chip carries its dataset color (a swatch and border) so
+ * it maps to its line on the chart; removing a chip removes the dataset, exactly
+ * as clicking a selected legend item did. The selection is kept in sync both ways
+ * with the tax chart.
  * When Bootstrap JavaScript is unavailable the combobox markup is still rendered
  * and the programmatic API (toggleState, setSelectedStates, ...) keeps working.
  */
@@ -45,32 +48,16 @@ export class StateSelector {
     private render(): void {
         this.container.innerHTML = `
             <div class="state-selector">
-                <div class="row mb-1">
-                    <div class="col-12">
-                        <h5>Select States to Compare</h5>
-                        <p class="fg-2">Type to search, then pick states to compare. Remove a state with its chip, or use the bulk operations below.</p>
-                    </div>
+                <label for="state-combobox-input" class="form-label">Selected States</label>
+                <div id="state-combobox" class="combobox-control" data-bs-toggle="combobox" data-bs-name="states" data-bs-multiple="true">
+                    <input class="form-ghost combobox-input" id="state-combobox-input" placeholder="Type to filter states" autocomplete="off">
                 </div>
-
-                <div class="row mb-5">
-                    <div class="col-12">
-                        <label for="state-combobox-input" class="form-label">States</label>
-                        <div id="state-combobox" class="combobox-control" data-bs-toggle="combobox" data-bs-name="states" data-bs-multiple="true">
-                            <input class="form-ghost combobox-input" id="state-combobox-input" placeholder="Type to filter states" autocomplete="off">
-                        </div>
-                        <div class="menu states-combobox-menu" aria-label="States">
-                            ${getAllStateNames().map(name => `<button class="menu-item" type="button" data-bs-value="${name}">${name}</button>`).join('')}
-                        </div>
-                    </div>
+                <div class="menu states-combobox-menu" aria-label="States">
+                    ${getAllStateNames().map(name => `<button class="menu-item" type="button" data-bs-value="${name}">${name}</button>`).join('')}
                 </div>
-                
-                <div class="row">
-                    <div class="col-12">
-                        <div class="bulk-controls">
-                            <button id="all-states-btn" class="btn-solid theme-primary btn-sm me-3">All States</button>
-                            <button id="remove-all-btn" class="btn-solid theme-secondary btn-sm">Remove All</button>
-                        </div>
-                    </div>
+                <div class="bulk-controls mt-3">
+                    <button id="all-states-btn" class="btn-solid theme-primary btn-sm me-3">All States</button>
+                    <button id="remove-all-btn" class="btn-solid theme-secondary btn-sm">Remove All</button>
                 </div>
             </div>
         `;
@@ -107,6 +94,26 @@ export class StateSelector {
     }
 
     /**
+     * Give each chip its dataset color (read by CSS as --state-color) so it maps to its chart line
+     */
+    private colorChips(): void {
+        const colors = new Map<string, string>();
+        try {
+            this.chart.generateLegendItems().forEach(item => colors.set(item.label, item.color));
+        } catch (error) {
+            console.warn('Failed to read chart colors for chips:', error);
+        }
+        this.comboboxElement?.querySelectorAll<HTMLElement>('.chip').forEach(chip => {
+            const color = colors.get(chip.firstElementChild?.textContent ?? '');
+            if (color) {
+                chip.style.setProperty('--state-color', color);
+            } else {
+                chip.style.removeProperty('--state-color');
+            }
+        });
+    }
+
+    /**
      * Make the combobox chips match the selected states
      */
     private syncCombobox(): void {
@@ -127,6 +134,7 @@ export class StateSelector {
                     this.combobox!.add(name);
                 }
             });
+            this.colorChips();
         } finally {
             this.syncingCombobox = false;
         }

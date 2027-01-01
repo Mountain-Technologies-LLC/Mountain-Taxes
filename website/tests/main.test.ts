@@ -40,14 +40,6 @@ jest.mock('../src/router', () => ({
     }))
 }));
 
-jest.mock('../src/htmlLegend', () => ({
-    HtmlLegend: jest.fn().mockImplementation(() => ({
-        updateLegend: jest.fn(),
-        getContainer: jest.fn(),
-        destroy: jest.fn()
-    }))
-}));
-
 jest.mock('../src/filerDetails', () => ({
     FilerDetails: jest.fn().mockImplementation(() => ({
         render: jest.fn()

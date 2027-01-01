@@ -195,56 +195,22 @@ describe('Mountain Taxes - Integration Tests', () => {
             expect(() => new Router()).not.toThrow();
         });
 
-        test('should create HtmlLegend component without errors', async () => {
-            // Add container element to DOM
-            const container = document.createElement('div');
-            container.id = 'test-legend-container';
-            document.body.appendChild(container);
-            
-            // Add canvas for chart
+        test('should render the chart legend as a state combobox without errors', async () => {
             const canvas = document.createElement('canvas');
             canvas.id = 'test-chart';
             document.body.appendChild(canvas);
-            
-            const { HtmlLegend } = await import('../src/htmlLegend');
-            const { TaxChart } = await import('../src/chartComponent');
-            
-            const chart = new TaxChart('test-chart');
-            
-            // Should create without throwing
-            expect(() => new HtmlLegend('test-legend-container', chart)).not.toThrow();
-        });
-
-        test('should integrate chart and HTML legend components', async () => {
-            // Setup DOM elements
-            const chartCanvas = document.createElement('canvas');
-            chartCanvas.id = 'integration-chart';
-            document.body.appendChild(chartCanvas);
-            
             const legendContainer = document.createElement('div');
-            legendContainer.id = 'integration-legend';
+            legendContainer.id = 'chart-legend-container';
             document.body.appendChild(legendContainer);
-            
+
+            const { StateSelector } = await import('../src/stateSelector');
             const { TaxChart } = await import('../src/chartComponent');
-            const { HtmlLegend } = await import('../src/htmlLegend');
-            
-            // Create components
-            const chart = new TaxChart('integration-chart');
-            new HtmlLegend('integration-legend', chart);
-            
-            // Test integration
-            chart.addState('Colorado');
-            
-            // Legend should show all states by default
-            const legendItems = legendContainer.querySelectorAll('.legend-item');
-            expect(legendItems.length).toBeGreaterThan(0);
-            
-            // Legend should show Colorado as selected (not unselected)
-            const coloradoLegend = Array.from(legendItems).find(item => 
-                item.querySelector('.legend-label')?.textContent === 'Colorado'
-            );
-            expect(coloradoLegend).toBeTruthy();
-            expect(coloradoLegend).not.toHaveClass('legend-item-unselected');
+            const chart = new TaxChart('test-chart');
+
+            expect(() => new StateSelector('chart-legend-container', chart)).not.toThrow();
+            expect(legendContainer.querySelector('#state-combobox')).toBeTruthy();
+            expect(legendContainer.querySelectorAll('.menu-item').length).toBeGreaterThan(0);
+            expect(legendContainer.querySelector('.legend-items')).toBeNull();
         });
     });
 

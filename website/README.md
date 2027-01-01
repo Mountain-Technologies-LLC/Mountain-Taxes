@@ -4,12 +4,12 @@ A TypeScript-based web application for visualizing and comparing state earned in
 
 ## Features
 
-- Interactive Chart.js visualizations with custom HTML legend
+- Interactive Chart.js visualizations with a combobox-chips legend
 - Bootstrap 6 (6.0.0-alpha.2) with Bootswatch Brite theme (local assets)
 - TypeScript for type safety
 - Comprehensive testing with Jest and fast-check
 - Responsive design for all devices
-- Accessible HTML legend positioned at bottom-start
+- Accessible state combobox as the chart legend (color-coded chips)
 - **Smart Location Detection**: Automatically selects your state or all states based on location
 - **Filer Details Component**: Filing type selection (Single or Married) with real-time tax calculations
 - **Advanced Income Range Controls**: Step-by functionality with configurable base income
@@ -108,7 +108,7 @@ website/
 │   ├── chartComponent.ts # Chart visualization
 │   ├── filerDetails.ts # Filing type selection component
 │   ├── incomeRangeControls.ts # Income range step controls
-│   ├── stateSelector.ts # State combobox (chips) and bulk selection controls
+│   ├── stateSelector.ts # Chart legend: state combobox (chips) and bulk selection controls
 │   ├── locationService.ts # Location detection service
 │   ├── toastService.ts # Toast notification service
 │   ├── themeService.ts # Theme switching service
@@ -295,7 +295,7 @@ The application uses local copies of Bootstrap and Bootswatch assets for improve
 
 ### State Selection (combobox with chips)
 
-The State Selection card uses the Bootstrap 6 [combobox with multiple selections as chips](https://getbootstrap.com/docs/6.0/forms/combobox/#multiple-selections-as-chips) (`.combobox-control`, `data-bs-multiple="true"`, one `.menu-item` per state). Type to filter, pick states to add chips, and remove a chip to drop the state. The "All States" and "Remove All" buttons remain. `StateSelector` keeps its public API; the chips stay in sync with the chart in both directions (the chart supports several `onLegendUpdate` listeners, so legend toggles update the chips). Without Bootstrap JavaScript the component still works programmatically.
+There is no separate State Selection card: the chart legend (below the Tax Comparison Chart, `#chart-legend-container`) is the Bootstrap 6 [combobox with multiple selections as chips](https://getbootstrap.com/docs/6.0/forms/combobox/#multiple-selections-as-chips) (`.combobox-control`, `data-bs-multiple="true"`, one `.menu-item` per state). Type to filter, pick states to add chips, and remove a chip to drop the state. The "All States" and "Remove All" buttons remain. `StateSelector` keeps its public API; the chips stay in sync with the chart in both directions (the chart supports several `onLegendUpdate` listeners, so chart changes update the chips). Each chip shows its dataset color (swatch and border via `--state-color`) so it maps to its line; removing a chip removes the dataset, as clicking a selected legend item did. The former `HtmlLegend` component and `.legend-items` markup were removed. Without Bootstrap JavaScript the component still works programmatically.
 
 ### Bootstrap 6 upgrade notes
 
@@ -327,7 +327,7 @@ The application automatically detects the user's location to provide intelligent
 - **Toast Notifications**: Friendly toast notifications positioned below the navbar about location detection and selection
 - **Auto-Dismissing Messages**: Toast messages automatically disappear after 5-6 seconds
 - **Loading Indicators**: Shows progress while detecting location
-- **Manual Override**: Users can always add/remove states using the interactive legend
+- **Manual Override**: Users can always add/remove states using the chart legend chips
 - **No Tracking**: Location data is used only for initial selection and not stored
 
 ### Privacy & Security

@@ -42,6 +42,11 @@ class FakeCombobox {
     add(value: string): HTMLElement | null {
         if (this.values.includes(value)) { return null; }
         this.values.push(value);
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.append(document.createElement('span'));
+        chip.firstElementChild!.textContent = value;
+        this.element.append(chip);
         this.element.dispatchEvent(new Event('change.bs.combobox'));
         return document.createElement('span');
     }
@@ -49,6 +54,9 @@ class FakeCombobox {
     remove(value: string): boolean {
         if (!this.values.includes(value)) { return false; }
         this.values = this.values.filter(v => v !== value);
+        this.element.querySelectorAll('.chip').forEach(chip => {
+            if (chip.firstElementChild?.textContent === value) { chip.remove(); }
+        });
         this.element.dispatchEvent(new Event('change.bs.combobox'));
         return true;
     }
@@ -142,6 +150,20 @@ describe('StateSelector combobox (chips)', () => {
         await legendTick();
         expect(combobox.getValues()).toEqual([]);
         expect(stateSelector.getSelectedStates()).toEqual([]);
+    });
+
+    test('each chip carries its chart dataset color', () => {
+        (document.getElementById('all-states-btn') as HTMLButtonElement).click();
+
+        const chip = Array.from(document.querySelectorAll<HTMLElement>('#state-combobox .chip'))
+            .find(c => c.firstElementChild?.textContent === 'Texas')!;
+        const texas = taxChart.generateLegendItems().find(item => item.label === 'Texas')!;
+        expect(texas.color).toBeTruthy();
+        expect(chip.style.getPropertyValue('--state-color')).toBe(texas.color);
+    });
+
+    test('renders no separate legend item list or state selection heading', () => {
+        expect(document.querySelector('.legend-items, #legend-items, #state-selection-heading')).toBeNull();
     });
 
     test('still works without Bootstrap JavaScript', () => {
